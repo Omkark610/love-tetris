@@ -1,0 +1,4433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Love Tetris ❤️ — Romantic Christmas Tetris</title>
+
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-7963880628277539">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7963880628277539" crossorigin="anonymous"></script>
+
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PGR4Y0TVNP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PGR4Y0TVNP');
+    </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #070b1a;
+      --bg-mid: #131633;
+      --bg-warm: #241332;
+      --glass-bg: rgba(18, 22, 48, 0.56);
+      --glass-strong: rgba(14, 18, 40, 0.84);
+      --glass-border: rgba(255, 232, 240, 0.2);
+      --glass-highlight: rgba(255, 255, 255, 0.34);
+      --text-main: #fff6f9;
+      --text-soft: #d9cce0;
+      --text-muted: #a699bd;
+      --rose: #ff6b9d;
+      --rose-bright: #ff8fb8;
+      --crimson: #d92648;
+      --gold: #ffd479;
+      --ice: #bfe9ff;
+      --mint: #7ef0cb;
+      --shadow-glow: 0 18px 48px rgba(4, 6, 18, 0.65), 0 0 28px rgba(255, 118, 165, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: radial-gradient(ellipse at 50% 0%, #2a183b 0%, #151838 42%, #080c1c 100%);
+      color: var(--text-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Ambient romantic aurora & candlelit glow */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 107, 157, 0.13), transparent 44%),
+        radial-gradient(circle at 82% 24%, rgba(127, 216, 255, 0.12), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(255, 198, 125, 0.11), transparent 50%);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { opacity: 0.78; transform: scale(1) translateY(0); }
+      100% { opacity: 1; transform: scale(1.05) translateY(-10px); }
+    }
+
+    /* Background Canvas (Stars + Falling Snow) */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Christmas Top Decorations: Fairy Lights, Pine Corners & Mistletoe */
+    .festive-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 36;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    .fairy-lights-svg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      pointer-events: none;
+      z-index: 34;
+      overflow: visible;
+    }
+
+    .light-bulb {
+      animation: twinkleBulb 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .light-bulb:nth-child(2n) { animation-delay: 0.7s; animation-duration: 3.3s; }
+    .light-bulb:nth-child(3n) { animation-delay: 1.4s; animation-duration: 2.4s; }
+    .light-bulb:nth-child(4n) { animation-delay: 2.1s; animation-duration: 3.6s; }
+
+    @keyframes twinkleBulb {
+      0%, 100% { opacity: 0.65; filter: drop-shadow(0 0 4px currentColor); }
+      50% { opacity: 1; filter: drop-shadow(0 0 11px currentColor); }
+    }
+
+    .pine-corner {
+      position: fixed;
+      top: -6px;
+      width: 170px;
+      height: 110px;
+      pointer-events: none;
+      z-index: 34;
+      opacity: 0.86;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+    }
+    .pine-corner.left { left: -8px; }
+    .pine-corner.right { right: -8px; transform: scaleX(-1); }
+
+    .mistletoe-wrap {
+      position: relative;
+      margin-top: -2px;
+      width: 164px;
+      height: 86px;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      animation: mistletoeSway 5.6s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    @keyframes mistletoeSway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    /* Main App Container */
+    .app-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 46px 14px 12px;
+      gap: 10px;
+    }
+
+    /* Desktop / Landscape 3-Column Game Stage */
+    .game-stage {
+      display: grid;
+      grid-template-columns: 204px auto 204px;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 960px;
+      height: 100%;
+      max-height: calc(100dvh - 58px);
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      max-height: 640px;
+      justify-content: center;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      padding: 13px 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 46%);
+      pointer-events: none;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-label .hint-key {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .preview-box {
+      width: 100%;
+      height: 92px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 10, 24, 0.62);
+      border: 1px solid rgba(191, 233, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .preview-box canvas {
+      display: block;
+      width: 136px;
+      height: 82px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-item {
+      background: rgba(7, 10, 24, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .stat-item.wide {
+      grid-column: span 2;
+      padding: 10px 12px;
+    }
+
+    .stat-name {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-size: 21px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      text-shadow: 0 0 14px rgba(255, 143, 184, 0.32);
+    }
+
+    .stat-val.gold {
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(255, 212, 121, 0.35);
+    }
+
+    .stat-val.sm {
+      font-size: 18px;
+    }
+
+    /* Speed selector pills */
+    .speed-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .speed-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .speed-pill:hover {
+      background: rgba(255, 255, 255, 0.13);
+      color: #fff;
+    }
+
+    .speed-pill.active {
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.85), rgba(217, 38, 72, 0.85));
+      border-color: rgba(255, 200, 220, 0.65);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 107, 157, 0.35);
+    }
+
+    /* Center Board Wrapper */
+    .board-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      position: relative;
+    }
+
+    .board-frame {
+      position: relative;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(196, 224, 245, 0.28), rgba(118, 162, 198, 0.22) 50%, rgba(182, 214, 240, 0.30));
+      box-shadow:
+        0 28px 72px rgba(3, 8, 22, 0.86),
+        -18px 8px 46px rgba(215, 118, 152, 0.22),
+        18px 8px 46px rgba(96, 178, 232, 0.24),
+        0 0 28px rgba(195, 232, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    /* Procedural photorealistic carved solid-ice wall canvas */
+    .ice-frame-canvas {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 6px 16px rgba(5, 12, 28, 0.55));
+    }
+
+    /* Subtle drifting cold ice mist around the container */
+    .ice-mist-glow {
+      position: absolute;
+      inset: -26px;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at 14% 78%, rgba(235, 168, 198, 0.24), transparent 52%),
+        radial-gradient(ellipse at 86% 74%, rgba(138, 206, 246, 0.24), transparent 52%),
+        radial-gradient(ellipse at 50% 96%, rgba(215, 238, 255, 0.28), transparent 48%);
+      filter: blur(16px);
+      animation: mistBreath 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistBreath {
+      0% { opacity: 0.72; transform: translateY(0) scale(1); }
+      100% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+    }
+
+    .board-inner {
+      position: relative;
+      z-index: 3;
+      border-radius: 5px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 16% 85%, rgba(215, 130, 165, 0.16) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 25%, rgba(125, 185, 228, 0.18) 0%, transparent 52%),
+        linear-gradient(180deg, #1b2f46 0%, #16283d 48%, #1a2d44 100%);
+      box-shadow:
+        inset 0 0 24px rgba(175, 222, 252, 0.26),
+        inset 0 0 4px rgba(242, 251, 255, 0.65),
+        0 0 0 1.5px rgba(218, 242, 255, 0.45);
+      touch-action: none;
+    }
+
+    #gameCanvas {
+      display: block;
+      touch-action: none;
+    }
+
+    /* Floating Romantic Message Banner over Board */
+    .romantic-banner {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px) scale(0.92);
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0;
+      white-space: nowrap;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.92), rgba(186, 56, 120, 0.9));
+      border: 1px solid rgba(255, 235, 245, 0.65);
+      box-shadow: 0 10px 28px rgba(255, 77, 138, 0.45);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .romantic-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .combo-banner {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0;
+      white-space: nowrap;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 2px 12px rgba(255, 180, 70, 0.75), 0 0 24px rgba(255, 107, 157, 0.55);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .combo-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.04);
+    }
+
+    /* Action Buttons in Side Panel */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-glass {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 214, 232, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-glass:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid rgba(255, 224, 236, 0.6);
+      background: linear-gradient(135deg, #ff6b9d 0%, #e12b5b 55%, #c51d4c 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(225, 43, 91, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 107, 157, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .key-hints {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    .key-hints .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kbd {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    /* Mobile Top Bar & Touch Controls (hidden on wide desktop) */
+    .mobile-hud {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .mobile-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 52px;
+    }
+
+    .mobile-stat span:first-child {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .mobile-stat span:last-child {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mobile-mini-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-previews {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-preview-card {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .mini-preview-card span {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .mini-preview-card canvas {
+      width: 68px;
+      height: 40px;
+      display: block;
+    }
+
+    .touch-controls {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      padding-bottom: env(safe-area-inset-bottom, 2px);
+      touch-action: none;
+    }
+
+    .touch-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 232, 242, 0.25);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.06));
+      color: #fff;
+      border-radius: 15px;
+      height: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      touch-action: none;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .touch-btn small {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .touch-btn:active, .touch-btn.pressed {
+      transform: scale(0.93);
+      background: rgba(255, 107, 157, 0.42);
+      border-color: rgba(255, 180, 210, 0.7);
+    }
+
+    .touch-btn.accent {
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.45), rgba(217, 38, 72, 0.45));
+      border-color: rgba(255, 188, 214, 0.5);
+    }
+
+    /* Modals & Home Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 18px 18px;
+      background: rgba(6, 9, 22, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100dvh - 86px);
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(24, 24, 56, 0.92), rgba(14, 15, 36, 0.94));
+      border: 1.5px solid rgba(255, 226, 238, 0.28);
+      border-radius: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 107, 157, 0.2);
+      padding: 24px 22px 22px;
+      position: relative;
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .overlay.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .home-title {
+      text-align: center;
+      margin: 4px 0 4px;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe0ec 55%, #ff9ec2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(255, 107, 157, 0.42));
+    }
+
+    .home-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-soft);
+      margin: 0 0 16px;
+    }
+
+    .best-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 212, 121, 0.13);
+      border: 1px solid rgba(255, 212, 121, 0.36);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .center-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .section-block {
+      background: rgba(7, 10, 24, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .audio-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-soft);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 74px;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.on {
+      background: rgba(126, 240, 203, 0.2);
+      border-color: rgba(126, 240, 203, 0.58);
+      color: var(--mint);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, #ff9ec2);
+      border: 2px solid #e12b5b;
+      box-shadow: 0 0 10px rgba(255, 107, 157, 0.6);
+      cursor: pointer;
+    }
+
+    .how-to-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      color: var(--text-soft);
+      display: grid;
+      gap: 5px;
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .close-x {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Achievements List & Toast */
+    .ach-list {
+      display: grid;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .ach-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      opacity: 0.56;
+    }
+
+    .ach-item.unlocked {
+      opacity: 1;
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.16), rgba(255, 212, 121, 0.11));
+      border-color: rgba(255, 212, 121, 0.42);
+    }
+
+    .ach-icon {
+      font-size: 22px;
+      width: 34px;
+      text-align: center;
+    }
+
+    .ach-info strong {
+      display: block;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .ach-info span {
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(28, 22, 58, 0.95), rgba(45, 18, 48, 0.95));
+      border: 1px solid rgba(255, 212, 121, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 12.5px;
+      animation: toastIn 0.35s ease, toastOut 0.35s ease 3.2s forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    }
+
+    .romantic-quote-box {
+      text-align: center;
+      font-style: italic;
+      font-size: 13px;
+      color: #ffdce9;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 107, 157, 0.12);
+      border: 1px solid rgba(255, 170, 200, 0.28);
+      margin: 12px 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .app-shell {
+        padding: 40px 10px 8px;
+        gap: 6px;
+        justify-content: space-between;
+      }
+      .pine-corner {
+        width: 112px;
+        height: 76px;
+        opacity: 0.72;
+      }
+      .mistletoe-wrap {
+        width: 124px;
+        height: 66px;
+      }
+      .game-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+      }
+      .side-col {
+        display: none;
+      }
+      .mobile-hud,
+      .mobile-previews,
+      .touch-controls {
+        display: flex;
+      }
+      .touch-controls {
+        display: grid;
+      }
+      .board-frame {
+        padding: 12px;
+        border-radius: 11px;
+      }
+      .board-inner {
+        border-radius: 12px;
+      }
+      .toast-stack {
+        right: 10px;
+        left: 10px;
+        bottom: 72px;
+        align-items: center;
+      }
+    }
+
+    @media (max-height: 640px) and (min-width: 821px) {
+      .app-shell { padding-top: 34px; }
+      .mistletoe-wrap { width: 128px; height: 68px; }
+      .glass-card { padding: 10px 12px; }
+      .preview-box { height: 74px; }
+    }
+
+    /* VR & AR Start Buttons */
+    .xr-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .btn-vr, .btn-ar {
+      appearance: none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-vr {
+      border: 1px solid rgba(168, 224, 255, 0.58);
+      background: linear-gradient(135deg, rgba(46, 134, 222, 0.88), rgba(92, 66, 214, 0.88));
+      box-shadow: 0 8px 22px rgba(68, 118, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-vr:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(88, 152, 255, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-ar {
+      border: 1px solid rgba(130, 245, 212, 0.58);
+      background: linear-gradient(135deg, rgba(16, 185, 148, 0.88), rgba(20, 132, 184, 0.88));
+      box-shadow: 0 8px 22px rgba(16, 185, 148, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(28, 210, 175, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-vr:active, .btn-ar:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* 3D VR / AR Stage Overlay */
+    .xr-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: none;
+      background: radial-gradient(ellipse at 50% 10%, #1d1438 0%, #0a1026 55%, #050814 100%);
+    }
+
+    .xr-stage.active {
+      display: block;
+    }
+
+    .xr-stage.ar-preview {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(16, 36, 60, 0.38), rgba(6, 12, 24, 0.72)),
+        linear-gradient(135deg, #1b2838 0%, #243b4a 50%, #192536 100%);
+    }
+
+    #xrCanvasWrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .xr-hud-bar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 28;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .xr-hud-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(12, 18, 40, 0.78);
+      border: 1px solid rgba(200, 240, 255, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .xr-hud-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .xr-bottom-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 28;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(10, 16, 36, 0.72);
+      border: 1px solid rgba(200, 240, 255, 0.28);
+      color: var(--text-soft);
+      font-size: 12px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* AI Auto-Play Button & Active State */
+    .btn-ai {
+      appearance: none;
+      width: 100%;
+      border: 1px solid rgba(126, 240, 203, 0.52);
+      background: linear-gradient(135deg, rgba(18, 168, 146, 0.85), rgba(38, 126, 214, 0.85));
+      color: #fff;
+      border-radius: 13px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(18, 168, 146, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-ai:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 11px 26px rgba(32, 200, 178, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-ai:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .ai-active {
+      background: linear-gradient(135deg, rgba(16, 204, 152, 0.96), rgba(14, 158, 198, 0.96)) !important;
+      border-color: rgba(190, 255, 236, 0.9) !important;
+      color: #fff !important;
+      box-shadow: 0 0 18px rgba(42, 235, 190, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-layer"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Festive Fairy Lights Strand -->
+  <svg class="fairy-lights-svg" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,10 Q150,48 300,16 T600,20 T900,16 T1200,12" fill="none" stroke="rgba(255,232,210,0.32)" stroke-width="2" />
+    <g>
+      <circle class="light-bulb" cx="68" cy="24" r="4.5" fill="#ffd984" color="#ffd984" />
+      <circle class="light-bulb" cx="152" cy="31" r="4.5" fill="#ff8ab5" color="#ff8ab5" />
+      <circle class="light-bulb" cx="236" cy="24" r="4.5" fill="#a8e4ff" color="#a8e4ff" />
+      <circle class="light-bulb" cx="332" cy="18" r="4.5" fill="#ffd984" color="#ffd984" />
+      <circle class="light-bulb" cx="422" cy="28" r="4.5" fill="#ff9ac0" color="#ff9ac0" />
+      <circle class="light-bulb" cx="778" cy="28" r="4.5" fill="#ff9ac0" color="#ff9ac0" />
+      <circle class="light-bulb" cx="868" cy="18" r="4.5" fill="#ffd984" color="#ffd984" />
+      <circle class="light-bulb" cx="964" cy="24" r="4.5" fill="#a8e4ff" color="#a8e4ff" />
+      <circle class="light-bulb" cx="1048" cy="31" r="4.5" fill="#ff8ab5" color="#ff8ab5" />
+      <circle class="light-bulb" cx="1132" cy="24" r="4.5" fill="#ffd984" color="#ffd984" />
+    </g>
+  </svg>
+
+  <!-- Subtle Pine Branches & Tiny Ornaments in Top Corners -->
+  <svg class="pine-corner left" viewBox="0 0 180 120" aria-hidden="true">
+    <path d="M0,0 Q55,14 148,10 Q95,28 32,36 Q82,36 122,48 Q64,54 16,66 Q48,66 72,82 Q30,86 0,94 Z" fill="#173e34" opacity="0.88" />
+    <path d="M0,0 Q48,22 126,22 Q74,36 22,48 Q58,52 94,64 Q44,68 0,78 Z" fill="#235b49" opacity="0.82" />
+    <circle cx="88" cy="30" r="7.5" fill="#e63956" />
+    <circle cx="85.5" cy="27.5" r="2.2" fill="#ffd6e0" opacity="0.8" />
+    <circle cx="48" cy="54" r="6.5" fill="#ffd479" />
+    <circle cx="46" cy="52" r="2" fill="#fff8e0" opacity="0.85" />
+    <circle cx="118" cy="22" r="4.5" fill="#bfe9ff" />
+  </svg>
+  <svg class="pine-corner right" viewBox="0 0 180 120" aria-hidden="true">
+    <path d="M0,0 Q55,14 148,10 Q95,28 32,36 Q82,36 122,48 Q64,54 16,66 Q48,66 72,82 Q30,86 0,94 Z" fill="#173e34" opacity="0.88" />
+    <path d="M0,0 Q48,22 126,22 Q74,36 22,48 Q58,52 94,64 Q44,68 0,78 Z" fill="#235b49" opacity="0.82" />
+    <circle cx="88" cy="30" r="7.5" fill="#e63956" />
+    <circle cx="85.5" cy="27.5" r="2.2" fill="#ffd6e0" opacity="0.8" />
+    <circle cx="48" cy="54" r="6.5" fill="#ffd479" />
+    <circle cx="46" cy="52" r="2" fill="#fff8e0" opacity="0.85" />
+    <circle cx="118" cy="22" r="4.5" fill="#bfe9ff" />
+  </svg>
+
+  <!-- Prominent Mistletoe & Red Bow at Top Center -->
+  <div class="festive-top" aria-hidden="true">
+    <div class="mistletoe-wrap">
+      <svg viewBox="0 0 220 116" width="100%" height="100%">
+        <defs>
+          <linearGradient id="leafGrad1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3da374" />
+            <stop offset="100%" stop-color="#195941" />
+          </linearGradient>
+          <linearGradient id="leafGrad2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#53ba89" />
+            <stop offset="100%" stop-color="#1f6b4e" />
+          </linearGradient>
+          <linearGradient id="bowRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff4d6d" />
+            <stop offset="48%" stop-color="#d9163b" />
+            <stop offset="100%" stop-color="#8c0c27" />
+          </linearGradient>
+          <linearGradient id="bowShine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9ab0" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#d9163b" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="berryGlow" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="65%" stop-color="#e3f3ff" />
+            <stop offset="100%" stop-color="#a8c8e0" />
+          </radialGradient>
+        </defs>
+        <!-- Left & Right Mistletoe Sprigs -->
+        <g stroke="#123f2f" stroke-width="1.2">
+          <path d="M110,36 C82,24 44,24 22,42 C46,49 78,52 108,42 Z" fill="url(#leafGrad1)" />
+          <path d="M110,40 C86,44 56,62 42,84 C68,78 94,65 110,48 Z" fill="url(#leafGrad2)" />
+          <path d="M110,36 C138,24 176,24 198,42 C174,49 142,52 112,42 Z" fill="url(#leafGrad1)" />
+          <path d="M110,40 C134,44 164,62 178,84 C152,78 126,65 110,48 Z" fill="url(#leafGrad2)" />
+          <path d="M110,44 C98,64 94,86 102,102 C110,88 114,68 112,48 Z" fill="url(#leafGrad1)" />
+          <path d="M110,44 C122,64 126,86 118,102 C110,88 106,68 108,48 Z" fill="url(#leafGrad2)" />
+        </g>
+        <!-- Pearlescent Mistletoe Berries -->
+        <g>
+          <circle cx="96" cy="68" r="6" fill="url(#berryGlow)" />
+          <circle cx="110" cy="76" r="6.8" fill="url(#berryGlow)" />
+          <circle cx="124" cy="68" r="6" fill="url(#berryGlow)" />
+          <circle cx="103" cy="58" r="4.5" fill="url(#berryGlow)" />
+          <circle cx="117" cy="58" r="4.5" fill="url(#berryGlow)" />
+        </g>
+        <!-- Flowing Red Ribbon Tails -->
+        <path d="M105,36 C94,54 84,74 74,94 L87,88 L95,97 C101,76 106,56 110,40 Z" fill="url(#bowRed)" />
+        <path d="M115,36 C126,54 136,74 146,94 L133,88 L125,97 C119,76 114,56 110,40 Z" fill="url(#bowRed)" />
+        <!-- Prominent Red Satin Bow Loops -->
+        <path d="M106,32 C84,6 54,10 56,31 C58,48 86,47 106,38 Z" fill="url(#bowRed)" stroke="#ff9db5" stroke-width="0.9" />
+        <path d="M114,32 C136,6 166,10 164,31 C162,48 134,47 114,38 Z" fill="url(#bowRed)" stroke="#ff9db5" stroke-width="0.9" />
+        <path d="M103,31 C86,15 66,18 68,30 C70,38 87,39 103,35 Z" fill="url(#bowShine)" />
+        <path d="M117,31 C134,15 154,18 152,30 C150,38 133,39 117,35 Z" fill="url(#bowShine)" />
+        <!-- Center Knot -->
+        <rect x="99" y="23" width="22" height="20" rx="8" fill="url(#bowRed)" stroke="#ffd6e0" stroke-width="1.1" />
+        <circle cx="110" cy="33" r="3" fill="#ffd479" opacity="0.9" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Main Interactive Shell -->
+  <main class="app-shell">
+    <!-- Mobile Compact Top HUD -->
+    <div class="mobile-hud">
+      <div class="mobile-stat">
+        <span>Score</span>
+        <span id="mScore">0</span>
+      </div>
+      <div class="mobile-stat">
+        <span>Best</span>
+        <span id="mBest" style="color:var(--gold)">0</span>
+      </div>
+      <div class="mobile-stat">
+        <span>Lvl</span>
+        <span id="mLevel">1</span>
+      </div>
+      <button type="button" class="mobile-mini-btn" id="mSpeedBtn" title="Change speed">Slow</button>
+      <button type="button" class="mobile-mini-btn" id="mPauseBtn" title="Pause">⏸</button>
+      <button type="button" class="mobile-mini-btn" id="mAiBtn" title="AI Play">🤖</button>
+      <button type="button" class="mobile-mini-btn" id="mSettingsBtn" title="Settings">⚙️</button>
+    </div>
+
+    <!-- Mobile Mini Previews -->
+    <div class="mobile-previews">
+      <div class="mini-preview-card" id="mHoldCard">
+        <span>Hold</span>
+        <canvas id="mHoldCanvas" width="136" height="80"></canvas>
+      </div>
+      <div class="mini-preview-card">
+        <span>Next</span>
+        <canvas id="mNextCanvas" width="136" height="80"></canvas>
+      </div>
+    </div>
+
+    <!-- Desktop 3-Column Stage -->
+    <section class="game-stage">
+      <!-- Left Column -->
+      <aside class="side-col">
+        <div class="glass-card">
+          <div class="card-label">
+            <span>Hold Piece</span>
+            <span class="hint-key">C</span>
+          </div>
+          <div class="preview-box" id="holdBox" style="cursor:pointer" title="Click or press C to hold">
+            <canvas id="holdCanvas" width="272" height="164"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-label">
+            <span>Love Score</span>
+            <span>❄️</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-item wide">
+              <div class="stat-name">Score</div>
+              <div class="stat-val" id="scoreVal">0</div>
+            </div>
+            <div class="stat-item wide">
+              <div class="stat-name">Best Score</div>
+              <div class="stat-val gold" id="bestVal">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-name">Level</div>
+              <div class="stat-val sm" id="levelVal">1</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-name">Lines</div>
+              <div class="stat-val sm" id="linesVal">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-label">
+            <span>Game Speed</span>
+            <span id="speedBadge" style="color:var(--rose-bright)">Slow</span>
+          </div>
+          <div class="speed-pills" id="hudSpeedPills">
+            <button type="button" class="speed-pill active" data-speed="slow">Slow</button>
+            <button type="button" class="speed-pill" data-speed="medium">Med</button>
+            <button type="button" class="speed-pill" data-speed="fast">Fast</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Tetris Board -->
+      <div class="board-column" id="boardColumn">
+        <div class="board-frame" id="boardFrame">
+          <div class="ice-mist-glow" aria-hidden="true"></div>
+          <canvas class="ice-frame-canvas" id="iceFrameCanvas" aria-hidden="true"></canvas>
+          <div class="board-inner" id="boardInner">
+            <canvas id="gameCanvas"></canvas>
+            <div class="romantic-banner" id="romanticBanner">Made with Love ❤️</div>
+            <div class="combo-banner" id="comboBanner"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <aside class="side-col">
+        <div class="glass-card">
+          <div class="card-label">
+            <span>Next Piece</span>
+            <span>❤️</span>
+          </div>
+          <div class="preview-box">
+            <canvas id="nextCanvas" width="272" height="164"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-label">
+            <span>Controls</span>
+            <span>🎄</span>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button type="button" class="btn-glass" id="pauseBtn">⏸ Pause</button>
+            <button type="button" class="btn-glass" id="settingsBtn">⚙️ Settings</button>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button type="button" class="btn-glass" id="quickMusicBtn">🎵 Music</button>
+            <button type="button" class="btn-glass" id="achievementsBtn">✨ Awards</button>
+          </div>
+          <button type="button" class="btn-ai" id="aiToggleBtn">🤖 AI Play</button>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-label">
+            <span>Shortcuts</span>
+            <span>⌨️</span>
+          </div>
+          <div class="key-hints">
+            <div class="row"><span>Move</span><span><span class="kbd">←</span> <span class="kbd">→</span></span></div>
+            <div class="row"><span>Rotate</span><span class="kbd">↑</span></div>
+            <div class="row"><span>Soft / Hard Drop</span><span><span class="kbd">↓</span> <span class="kbd">Space</span></span></div>
+            <div class="row"><span>Hold / Pause</span><span><span class="kbd">C</span> <span class="kbd">P</span></span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Mobile Touch Controls -->
+    <div class="touch-controls" id="touchControls">
+      <button type="button" class="touch-btn" id="tLeft" aria-label="Move Left">◀<small>Left</small></button>
+      <button type="button" class="touch-btn" id="tDown" aria-label="Soft Drop">▼<small>Drop</small></button>
+      <button type="button" class="touch-btn" id="tRight" aria-label="Move Right">▶<small>Right</small></button>
+      <button type="button" class="touch-btn accent" id="tRotate" aria-label="Rotate">↻<small>Rotate</small></button>
+      <button type="button" class="touch-btn accent" id="tHardDrop" aria-label="Hard Drop">⤓<small>Fall</small></button>
+      <button type="button" class="touch-btn" id="tHold" aria-label="Hold Piece">⇄<small>Hold</small></button>
+    </div>
+  </main>
+
+  <!-- 3D VR / AR Immersive Stage -->
+  <div class="xr-stage" id="xrStage">
+    <div id="xrCanvasWrap"></div>
+    <div class="xr-hud-bar">
+      <div class="xr-hud-pill" id="xrModeBadge">🥽 VR Mode</div>
+      <div class="xr-hud-actions">
+        <button type="button" class="btn-glass" id="xrSpeedBtn" style="padding:7px 12px;font-size:12px;">Speed: Slow</button>
+        <button type="button" class="btn-glass" id="xrAiBtn" style="padding:7px 12px;font-size:12px;">🤖 AI Play</button>
+        <button type="button" class="btn-glass" id="xrPauseBtn" style="padding:7px 12px;font-size:12px;">⏸ Pause</button>
+        <button type="button" class="btn-primary" id="xrExitBtn" style="padding:7px 14px;font-size:12px;">✕ Exit 3D</button>
+      </div>
+    </div>
+    <div class="xr-bottom-hint" id="xrBottomHint">← → Move • ↑ Rotate • ↓ Soft Drop • Space Hard Drop • C Hold • Drag to look around</div>
+  </div>
+
+  <!-- Home Screen Modal -->
+  <div class="overlay open" id="homeOverlay">
+    <div class="modal-card">
+      <h1 class="home-title">Love Tetris <span style="color:#ff4d7d;background:none;-webkit-background-clip:initial;background-clip:initial;filter:drop-shadow(0 0 12px rgba(255,77,125,0.65));">❤️</span></h1>
+      <p class="home-subtitle">A Romantic Winter Wonderland Tetris for Two ❄️🎄</p>
+      <div class="center-row">
+        <div class="best-pill">🏆 Best Score: <span id="homeBestVal">0</span></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">
+          <span>Select Speed</span>
+          <span style="color:var(--rose-bright)">Changeable anytime</span>
+        </div>
+        <div class="speed-pills" id="homeSpeedPills">
+          <button type="button" class="speed-pill active" data-speed="slow">Slow</button>
+          <button type="button" class="speed-pill" data-speed="medium">Medium</button>
+          <button type="button" class="speed-pill" data-speed="fast">Fast</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">
+          <span>Music &amp; Sound</span>
+          <span>🎵</span>
+        </div>
+        <div class="audio-row">
+          <button type="button" class="toggle-btn on" id="homeMusicToggle">Music ON</button>
+          <input type="range" id="homeMusicVol" min="0" max="100" value="65" aria-label="Music volume" />
+        </div>
+        <div class="audio-row">
+          <button type="button" class="toggle-btn on" id="homeSfxToggle">SFX ON</button>
+          <input type="range" id="homeSfxVol" min="0" max="100" value="75" aria-label="Sound effects volume" />
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">
+          <span>How to Play</span>
+          <span>❄️</span>
+        </div>
+        <ul class="how-to-list">
+          <li>• Move frosted heart-ice blocks with <strong>← →</strong>, rotate with <strong>↑</strong>, soft drop <strong>↓</strong>, hard drop <strong>Space</strong>, hold <strong>C</strong>.</li>
+          <li>• On touchscreens, swipe left/right/down, tap to rotate, or use the buttons below the board.</li>
+          <li>• Clear rows to spark heart bursts, romantic notes, and cozy Christmas milestones!</li>
+        </ul>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="startGameBtn">❄️ Start Game ❤️</button>
+        <button type="button" class="btn-ai" id="homeAiPlayBtn">🤖 AI Play (Auto-Play)</button>
+        <div class="xr-btn-row">
+          <button type="button" class="btn-vr" id="startVrBtn">🥽 Play in VR</button>
+          <button type="button" class="btn-ar" id="startArBtn">✨ Play in AR</button>
+        </div>
+        <button type="button" class="btn-glass" id="homeAchBtn">✨ View Milestones (<span id="homeAchCount">0/8</span>)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Modal -->
+  <div class="overlay" id="pauseOverlay">
+    <div class="modal-card" style="text-align:center;">
+      <h2 style="margin:0 0 6px; font-size:26px;">Paused ❄️</h2>
+      <p style="margin:0 0 16px; color:var(--text-soft); font-size:13px;">Take a cozy sip of hot cocoa together.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="resumeBtn">▶ Resume Game</button>
+        <button type="button" class="btn-glass" id="pauseSettingsBtn">⚙️ Speed &amp; Audio Settings</button>
+        <button type="button" class="btn-glass" id="restartFromPauseBtn">↻ Restart Game</button>
+        <button type="button" class="btn-glass" id="homeFromPauseBtn">🏠 Home Screen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="overlay" id="settingsOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Settings ⚙️</h2>
+        <button type="button" class="close-x" id="closeSettingsBtn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">
+          <span>Game Speed</span>
+          <span style="color:var(--mint)">Keeps your score!</span>
+        </div>
+        <div class="speed-pills" id="modalSpeedPills">
+          <button type="button" class="speed-pill active" data-speed="slow">Slow</button>
+          <button type="button" class="speed-pill" data-speed="medium">Medium</button>
+          <button type="button" class="speed-pill" data-speed="fast">Fast</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">
+          <span>Romantic Audio</span>
+          <span>🎵</span>
+        </div>
+        <div class="audio-row">
+          <button type="button" class="toggle-btn on" id="modalMusicToggle">Music ON</button>
+          <input type="range" id="modalMusicVol" min="0" max="100" value="65" aria-label="Music volume" />
+        </div>
+        <div class="audio-row">
+          <button type="button" class="toggle-btn on" id="modalSfxToggle">SFX ON</button>
+          <input type="range" id="modalSfxVol" min="0" max="100" value="75" aria-label="Sound effects volume" />
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="audio-row" style="margin:0;">
+          <span style="font-size:13px; color:var(--text-soft);">Landing Guide (Ghost Ice)</span>
+          <button type="button" class="toggle-btn on" id="ghostToggle">ON</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="saveCloseSettingsBtn">Done ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div class="overlay" id="achOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Romantic Milestones ✨</h2>
+        <button type="button" class="close-x" id="closeAchBtn" aria-label="Close milestones">✕</button>
+      </div>
+      <div class="ach-list" id="achList"></div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="overlay" id="gameOverOverlay">
+    <div class="modal-card" style="text-align:center;">
+      <h2 style="margin:0 0 4px; font-size:27px;">Winter Night Complete ❄️</h2>
+      <p id="newBestBadge" style="display:none; margin:4px 0 8px; color:var(--gold); font-weight:800; font-size:14px;">✨ New Best Love Score! ✨</p>
+      <div class="romantic-quote-box" id="gameOverQuote">"You Make My World Complete ❤️"</div>
+      <div class="stat-grid" style="margin-bottom:14px;">
+        <div class="stat-item">
+          <div class="stat-name">Final Score</div>
+          <div class="stat-val" id="goScore">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-name">Best Score</div>
+          <div class="stat-val gold" id="goBest">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-name">Lines</div>
+          <div class="stat-val sm" id="goLines">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-name">Level</div>
+          <div class="stat-val sm" id="goLevel">1</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="playAgainBtn">❤️ Play Again</button>
+        <button type="button" class="btn-glass" id="goHomeBtn">🏠 Home Screen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Toast Container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ============================================================
+       1. CONSTANTS, PALETTES & ROMANTIC CONTENT
+       ============================================================ */
+    const COLS = 10;
+    const ROWS = 20;
+    const STORAGE_KEY = 'love_blocks_christmas_v1';
+
+    // Photorealistic jewel-candy heart palette matched to the reference ice cubes
+    const PIECE_STYLES = {
+      Z: { name: 'Ruby Red',       heart: '#d91628', heartLight: '#ff5263', heartDeep: '#780410', tint: 'rgba(255, 86, 104, 0.22)', glow: 'rgba(245, 36, 62, 0.62)',  edge: '#ffe2e6' },
+      T: { name: 'Magenta Pink',   heart: '#ec2c98', heartLight: '#ff7ad0', heartDeep: '#8f0a56', tint: 'rgba(255, 110, 198, 0.22)', glow: 'rgba(245, 58, 168, 0.62)', edge: '#ffe3f5' },
+      O: { name: 'Honey Gold',     heart: '#e59a10', heartLight: '#ffe169', heartDeep: '#8f5200', tint: 'rgba(255, 206, 86, 0.22)', glow: 'rgba(245, 178, 32, 0.58)', edge: '#fff5d6' },
+      J: { name: 'Royal Violet',   heart: '#8638ff', heartLight: '#c892ff', heartDeep: '#480ea8', tint: 'rgba(176, 118, 255, 0.22)', glow: 'rgba(146, 72, 255, 0.62)', edge: '#efe3ff' },
+      I: { name: 'Crystal Cyan',   heart: '#12b5ff', heartLight: '#82ebff', heartDeep: '#0062a3', tint: 'rgba(92, 212, 255, 0.22)', glow: 'rgba(24, 188, 255, 0.62)', edge: '#ddf6ff' },
+      L: { name: 'Peach Coral',    heart: '#f05f42', heartLight: '#ffa68c', heartDeep: '#9e2310', tint: 'rgba(255, 136, 106, 0.22)', glow: 'rgba(245, 104, 74, 0.60)', edge: '#ffe7e0' },
+      S: { name: 'Emerald Mint',   heart: '#12c48b', heartLight: '#76f7cc', heartDeep: '#056e4c', tint: 'rgba(96, 238, 192, 0.20)', glow: 'rgba(24, 206, 148, 0.58)', edge: '#dcfff4' }
+    };
+
+    const SHAPES = {
+      I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+      O: [[1,1],[1,1]],
+      T: [[0,1,0],[1,1,1],[0,0,0]],
+      S: [[0,1,1],[1,1,0],[0,0,0]],
+      Z: [[1,1,0],[0,1,1],[0,0,0]],
+      J: [[1,0,0],[1,1,1],[0,0,0]],
+      L: [[0,0,1],[1,1,1],[0,0,0]]
+    };
+
+    const PIECE_KEYS = ['I', 'O', 'T', 'S', 'Z', 'J', 'L'];
+
+    // Speed curves: base interval (ms) at Level 1, per-level step reduction, and minimum floor
+    const SPEED_CONFIG = {
+      slow:   { label: 'Slow',   short: 'Slow', base: 940, step: 58, min: 170 },
+      medium: { label: 'Medium', short: 'Med',  base: 610, step: 45, min: 115 },
+      fast:   { label: 'Fast',   short: 'Fast', base: 340, step: 28, min: 75  }
+    };
+
+    const ROMANTIC_MESSAGES = [
+      'Made with Love ❤️',
+      'Love is in the Little Things',
+      'You Make My World Complete',
+      'Perfect Match!',
+      'Love Keeps Growing ❤️',
+      'Under the Mistletoe 🌿❤️',
+      'Warm Hearts, Snowy Night ❄️',
+      'Every Piece Fits with You ✨',
+      'Forever & Always ❤️'
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'first_line',  icon: '❄️', title: 'First Spark',       desc: 'Clear your very first line' },
+      { id: 'double_love', icon: '💕', title: 'Warm Embrace',      desc: 'Clear 2 or more lines at once' },
+      { id: 'true_love',   icon: '❤️', title: 'True Love Clear',   desc: 'Clear 4 lines at once (Tetris!)' },
+      { id: 'combo_3',     icon: '✨', title: 'Snowfall Streak',   desc: 'Reach a 3x line-clear combo' },
+      { id: 'level_3',     icon: '🎄', title: 'Winter Wonderland', desc: 'Reach Level 3 in a single game' },
+      { id: 'score_2500',  icon: '🌟', title: 'Starlight Romance', desc: 'Score 2,500+ points in one game' },
+      { id: 'lines_30',    icon: '💎', title: 'Heart of Ice',      desc: 'Clear 30 lines in one game' },
+      { id: 'score_10000', icon: '👑', title: 'Endless Devotion',  desc: 'Score 10,000+ points in one game' }
+    ];
+
+    /* ============================================================
+       2. PERSISTENT SETTINGS & STATE
+       ============================================================ */
+    const defaultStore = {
+      bestScore: 0,
+      speed: 'slow',
+      musicEnabled: true,
+      sfxEnabled: true,
+      musicVol: 0.65,
+      sfxVol: 0.75,
+      ghostEnabled: true,
+      achievements: []
+    };
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultStore, achievements: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScore: Number(parsed.bestScore) || 0,
+          speed: SPEED_CONFIG[parsed.speed] ? parsed.speed : 'slow',
+          musicEnabled: parsed.musicEnabled !== false,
+          sfxEnabled: parsed.sfxEnabled !== false,
+          musicVol: typeof parsed.musicVol === 'number' ? Math.max(0, Math.min(1, parsed.musicVol)) : 0.65,
+          sfxVol: typeof parsed.sfxVol === 'number' ? Math.max(0, Math.min(1, parsed.sfxVol)) : 0.75,
+          ghostEnabled: parsed.ghostEnabled !== false,
+          achievements: Array.isArray(parsed.achievements) ? parsed.achievements : []
+        };
+      } catch (e) {
+        return { ...defaultStore, achievements: [] };
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        // Gracefully ignore storage quota / privacy mode restrictions
+      }
+    }
+
+    const store = loadStore();
+
+    /* ============================================================
+       3. ROMANTIC CHRISTMAS WEB AUDIO ENGINE (PIANO, BELLS & SFX)
+       ============================================================ */
+    class RomanticAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.musicGain = null;
+        this.sfxGain = null;
+        this.isStarted = false;
+        this.musicTimer = null;
+        this.stepIndex = 0;
+        this.padOscs = [];
+      }
+
+      ensureContext() {
+        if (this.ctx) {
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return true;
+        }
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+          this.musicGain = this.ctx.createGain();
+          this.sfxGain = this.ctx.createGain();
+          this.musicGain.connect(this.ctx.destination);
+          this.sfxGain.connect(this.ctx.destination);
+          this.applyVolumes();
+          this.isStarted = true;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      applyVolumes() {
+        if (!this.ctx || !this.musicGain || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        const mTarget = store.musicEnabled ? store.musicVol * 0.48 : 0;
+        const sTarget = store.sfxEnabled ? store.sfxVol * 0.65 : 0;
+        this.musicGain.gain.cancelScheduledValues(now);
+        this.musicGain.gain.setTargetAtTime(mTarget, now, 0.08);
+        this.sfxGain.gain.cancelScheduledValues(now);
+        this.sfxGain.gain.setTargetAtTime(sTarget, now, 0.04);
+      }
+
+      startMusic() {
+        if (!this.ensureContext()) return;
+        this.applyVolumes();
+        if (this.musicTimer) return;
+
+        // Warm romantic Christmas progression in F major (Fmaj7 -> Dm9 -> Bbmaj7 -> C13 -> Am7 -> Dm7 -> Gm9 -> C7sus4)
+        const progression = [
+          { chord: [174.61, 220.00, 261.63, 329.63], melody: [523.25, 659.25, 587.33, 523.25], bell: 1046.50 },
+          { chord: [146.83, 220.00, 261.63, 329.63], melody: [440.00, 523.25, 587.33, 440.00], bell: 880.00  },
+          { chord: [116.54, 174.61, 220.00, 293.66], melody: [587.33, 523.25, 440.00, 392.00], bell: 1174.66 },
+          { chord: [130.81, 196.00, 233.08, 293.66], melody: [440.00, 392.00, 349.23, 392.00], bell: 1046.50 },
+          { chord: [110.00, 164.81, 220.00, 261.63], melody: [523.25, 659.25, 698.46, 659.25], bell: 1318.51 },
+          { chord: [146.83, 220.00, 261.63, 349.23], melody: [587.33, 523.25, 440.00, 523.25], bell: 1174.66 },
+          { chord: [98.00,  174.61, 233.08, 293.66], melody: [466.16, 440.00, 392.00, 349.23], bell: 932.33  },
+          { chord: [130.81, 174.61, 233.08, 293.66], melody: [392.00, 440.00, 523.25, 0],      bell: 1046.50 }
+        ];
+
+        const beatMs = 680; // Relaxing ~88 BPM romantic ballad tempo
+        const scheduleStep = () => {
+          if (!this.ctx || !store.musicEnabled) return;
+          if (this.ctx.state === 'suspended') return;
+
+          const bar = Math.floor(this.stepIndex / 4) % progression.length;
+          const beat = this.stepIndex % 4;
+          const phrase = progression[bar];
+          const now = this.ctx.currentTime + 0.03;
+
+          // Beat 0: Soft warm felt-piano chord + dreamy winter pad
+          if (beat === 0) {
+            phrase.chord.forEach((freq, idx) => {
+              this.playPianoNote(freq, now + idx * 0.055, 2.5, 0.14);
+            });
+            this.playWarmPad(phrase.chord[0], now, 2.75, 0.085);
+            this.playWarmPad(phrase.chord[2], now, 2.75, 0.045);
+          }
+
+          // Gentle arpeggiated piano melody
+          const melFreq = phrase.melody[beat];
+          if (melFreq > 0) {
+            this.playPianoNote(melFreq, now, 1.55, 0.16);
+          }
+
+          // Sparse shimmering Christmas celesta / sleigh bell sparkle on beats 0 & 2
+          if (beat === 0 || (beat === 2 && bar % 2 === 1)) {
+            this.playChristmasBell(phrase.bell, now + 0.12, 1.8, 0.065);
+          }
+
+          this.stepIndex = (this.stepIndex + 1) % (progression.length * 4);
+        };
+
+        scheduleStep();
+        this.musicTimer = setInterval(scheduleStep, beatMs);
+      }
+
+      playPianoNote(freq, startTime, duration, vol) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, startTime);
+        osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1650, startTime);
+        filter.frequency.exponentialRampToValueAtTime(520, startTime + duration);
+
+        const osc2Gain = this.ctx.createGain();
+        osc2Gain.gain.setValueAtTime(0.18, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(vol, startTime + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+        osc1.connect(filter);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.musicGain);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + duration + 0.05);
+        osc2.stop(startTime + duration + 0.05);
+      }
+
+      playWarmPad(freq, startTime, duration, vol) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(620, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(vol, startTime + 0.55);
+        gain.gain.linearRampToValueAtTime(vol * 0.7, startTime + duration - 0.5);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.musicGain);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.05);
+      }
+
+      playChristmasBell(freq, startTime, duration, vol) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const oGain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        overtone.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        overtone.frequency.setValueAtTime(freq * 2.756, startTime);
+
+        oGain.gain.setValueAtTime(0.22, startTime);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(vol, startTime + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration);
+
+        osc.connect(gain);
+        overtone.connect(oGain);
+        oGain.connect(gain);
+        gain.connect(this.musicGain);
+
+        osc.start(startTime);
+        overtone.start(startTime);
+        osc.stop(startTime + duration + 0.04);
+        overtone.stop(startTime + duration + 0.04);
+      }
+
+      // Event SFX
+      sfxTone(freq, type, dur, vol, slideTo = null, delay = 0) {
+        if (!store.sfxEnabled) return;
+        if (!this.ensureContext()) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0006, now + dur);
+
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      }
+
+      playMove()   { this.sfxTone(540, 'sine', 0.055, 0.14, 620); }
+      playRotate() { this.sfxTone(660, 'triangle', 0.09, 0.18, 920); this.sfxTone(990, 'sine', 0.11, 0.09, 1180, 0.02); }
+      playDrop()   { this.sfxTone(220, 'sine', 0.12, 0.24, 110); this.sfxTone(880, 'sine', 0.09, 0.08, 660, 0.01); }
+      playHold()   { this.sfxTone(523.25, 'sine', 0.09, 0.15, 659.25); this.sfxTone(659.25, 'sine', 0.11, 0.12, 783.99, 0.05); }
+      playClick()  { this.sfxTone(740, 'sine', 0.05, 0.14, 880); }
+
+      playLineClear(count) {
+        const notes = count >= 4
+          ? [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98]
+          : count === 3
+          ? [523.25, 659.25, 783.99, 1046.50]
+          : count === 2
+          ? [523.25, 659.25, 880.00]
+          : [523.25, 659.25, 783.99];
+        notes.forEach((f, i) => {
+          this.sfxTone(f, 'triangle', 0.28, 0.2, null, i * 0.055);
+          this.sfxTone(f * 2, 'sine', 0.36, 0.08, null, i * 0.055 + 0.02);
+        });
+      }
+
+      playLevelUp() {
+        [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => {
+          this.sfxTone(f, 'sine', 0.38, 0.22, null, i * 0.075);
+        });
+      }
+
+      playAchievement() {
+        [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
+          this.sfxTone(f, 'sine', 0.32, 0.16, null, i * 0.06);
+        });
+      }
+
+      playGameOver() {
+        [440.00, 392.00, 349.23, 293.66].forEach((f, i) => {
+          this.sfxTone(f, 'triangle', 0.42, 0.2, f * 0.96, i * 0.16);
+        });
+      }
+    }
+
+    const audio = new RomanticAudioEngine();
+
+    /* ============================================================
+       4. BACKGROUND WINTER WONDERLAND CANVAS (STARS + FALLING SNOW)
+       ============================================================ */
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgW = 0, bgH = 0;
+    let stars = [];
+    let snowflakes = [];
+    let shootingStar = null;
+
+    function initBackground() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bgW = window.innerWidth;
+      bgH = window.innerHeight;
+      bgCanvas.width = Math.floor(bgW * dpr);
+      bgCanvas.height = Math.floor(bgH * dpr);
+      bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const starCount = Math.min(115, Math.max(55, Math.floor((bgW * bgH) / 11000)));
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * bgW,
+        y: Math.random() * bgH * 0.72,
+        r: 0.7 + Math.random() * 1.8,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.9 + Math.random() * 2.2,
+        warm: Math.random() > 0.62
+      }));
+
+      const snowCount = Math.min(95, Math.max(45, Math.floor(bgW / 14)));
+      snowflakes = Array.from({ length: snowCount }, () => ({
+        x: Math.random() * bgW,
+        y: Math.random() * bgH,
+        r: 1.2 + Math.random() * 3.4,
+        vy: 14 + Math.random() * 32,
+        vx: -8 + Math.random() * 16,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.6 + Math.random() * 1.1,
+        alpha: 0.28 + Math.random() * 0.56
+      }));
+    }
+
+    function drawBackground(timeSec, dt) {
+      bgCtx.clearRect(0, 0, bgW, bgH);
+
+      // Twinkling stars
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const twinkle = 0.28 + 0.72 * (0.5 + 0.5 * Math.sin(timeSec * s.speed + s.phase));
+        bgCtx.save();
+        bgCtx.globalAlpha = twinkle;
+        bgCtx.fillStyle = s.warm ? '#ffe9be' : '#dff4ff';
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgCtx.fill();
+
+        if (s.r > 1.75 && twinkle > 0.72) {
+          bgCtx.strokeStyle = s.warm ? 'rgba(255, 232, 185, 0.75)' : 'rgba(215, 242, 255, 0.75)';
+          bgCtx.lineWidth = 0.8;
+          const arm = s.r * 2.8;
+          bgCtx.beginPath();
+          bgCtx.moveTo(s.x - arm, s.y);
+          bgCtx.lineTo(s.x + arm, s.y);
+          bgCtx.moveTo(s.x, s.y - arm);
+          bgCtx.lineTo(s.x, s.y + arm);
+          bgCtx.stroke();
+        }
+        bgCtx.restore();
+      }
+
+      // Occasional gentle shooting star
+      if (!shootingStar && Math.random() < dt * 0.08) {
+        shootingStar = {
+          x: bgW * (0.15 + Math.random() * 0.65),
+          y: bgH * (0.06 + Math.random() * 0.24),
+          vx: 260 + Math.random() * 150,
+          vy: 90 + Math.random() * 65,
+          life: 0,
+          maxLife: 0.85
+        };
+      }
+      if (shootingStar) {
+        shootingStar.life += dt;
+        shootingStar.x += shootingStar.vx * dt;
+        shootingStar.y += shootingStar.vy * dt;
+        const p = shootingStar.life / shootingStar.maxLife;
+        if (p >= 1) {
+          shootingStar = null;
+        } else {
+          const alpha = Math.sin(p * Math.PI) * 0.75;
+          const grad = bgCtx.createLinearGradient(
+            shootingStar.x, shootingStar.y,
+            shootingStar.x - shootingStar.vx * 0.22, shootingStar.y - shootingStar.vy * 0.22
+          );
+          grad.addColorStop(0, `rgba(255, 244, 224, ${alpha})`);
+          grad.addColorStop(1, 'rgba(255, 244, 224, 0)');
+          bgCtx.strokeStyle = grad;
+          bgCtx.lineWidth = 2;
+          bgCtx.beginPath();
+          bgCtx.moveTo(shootingStar.x, shootingStar.y);
+          bgCtx.lineTo(shootingStar.x - shootingStar.vx * 0.22, shootingStar.y - shootingStar.vy * 0.22);
+          bgCtx.stroke();
+        }
+      }
+
+      // Gently falling snow particles
+      for (let i = 0; i < snowflakes.length; i++) {
+        const f = snowflakes[i];
+        f.y += f.vy * dt;
+        f.x += (f.vx + Math.sin(timeSec * f.swaySpeed + f.swayPhase) * 14) * dt;
+        if (f.y > bgH + 8) { f.y = -8; f.x = Math.random() * bgW; }
+        if (f.x < -10) f.x = bgW + 10;
+        if (f.x > bgW + 10) f.x = -10;
+
+        bgCtx.save();
+        bgCtx.globalAlpha = f.alpha;
+        const g = bgCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        g.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+        g.addColorStop(0.55, 'rgba(225, 244, 255, 0.65)');
+        g.addColorStop(1, 'rgba(225, 244, 255, 0)');
+        bgCtx.fillStyle = g;
+        bgCtx.beginPath();
+        bgCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        bgCtx.fill();
+        bgCtx.restore();
+      }
+    }
+
+    /* ============================================================
+       5. PREMIUM ICE CUBE + COLORFUL HEART RENDERER
+       ============================================================ */
+    function drawHeartPath(ctx, cx, cy, size) {
+      ctx.beginPath();
+      const topY = cy - size * 0.26;
+      ctx.moveTo(cx, cy + size * 0.48);
+      ctx.bezierCurveTo(cx - size * 0.66, cy + size * 0.06, cx - size * 0.64, topY - size * 0.36, cx, topY + size * 0.08);
+      ctx.bezierCurveTo(cx + size * 0.64, topY - size * 0.36, cx + size * 0.66, cy + size * 0.06, cx, cy + size * 0.48);
+      ctx.closePath();
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    // Deterministic pseudo-random helper for crisp non-flickering frost texture
+    function frostHash(n) {
+      const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+      return x - Math.floor(x);
+    }
+
+    // Pre-rendered photorealistic ice cube sprite cache keyed by `${type}_${pxSize}`
+    const iceSpriteCache = new Map();
+
+    function getIceCubeSprite(type, pxSize) {
+      const key = `${type}_${pxSize}`;
+      if (iceSpriteCache.has(key)) return iceSpriteCache.get(key);
+
+      const style = PIECE_STYLES[type];
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dim = Math.max(16, Math.round(pxSize * dpr));
+      const c = document.createElement('canvas');
+      c.width = dim;
+      c.height = dim;
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const size = pxSize;
+      const pad = Math.max(0.7, size * 0.026); // Tightly packed like real ice cubes in a tray
+      const bx = pad;
+      const by = pad;
+      const bs = size - pad * 2;
+      const radius = Math.max(3.2, bs * 0.21);
+
+      // 1. Soft colored subsurface glow bleeding into the ice
+      ctx.save();
+      drawRoundRect(ctx, bx, by, bs, bs, radius);
+      const outerIce = ctx.createRadialGradient(
+        bx + bs * 0.5, by + bs * 0.48, bs * 0.08,
+        bx + bs * 0.5, by + bs * 0.5, bs * 0.72
+      );
+      outerIce.addColorStop(0, 'rgba(235, 246, 255, 0.24)');
+      outerIce.addColorStop(0.55, 'rgba(218, 236, 250, 0.42)');
+      outerIce.addColorStop(0.84, 'rgba(232, 244, 255, 0.68)');
+      outerIce.addColorStop(1, 'rgba(246, 252, 255, 0.84)');
+      ctx.fillStyle = outerIce;
+      ctx.fill();
+
+      // Subtle warm/cool subsurface scatter tinted by the heart color
+      drawRoundRect(ctx, bx, by, bs, bs, radius);
+      const scatterGrad = ctx.createRadialGradient(
+        bx + bs * 0.5, by + bs * 0.52, bs * 0.06,
+        bx + bs * 0.5, by + bs * 0.52, bs * 0.66
+      );
+      scatterGrad.addColorStop(0, style.tint);
+      scatterGrad.addColorStop(0.68, style.tint);
+      scatterGrad.addColorStop(1, 'rgba(255, 255, 255, 0.06)');
+      ctx.fillStyle = scatterGrad;
+      ctx.fill();
+
+      // Clip interior for organic frosted rim, cloudy bottom frost, and 3D glossy heart
+      ctx.save();
+      drawRoundRect(ctx, bx, by, bs, bs, radius);
+      ctx.clip();
+
+      // 2. Cloudy frozen white frost accumulation along the bottom & outer rounded edges
+      const bottomFrost = ctx.createLinearGradient(bx, by + bs * 0.58, bx, by + bs);
+      bottomFrost.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      bottomFrost.addColorStop(0.58, 'rgba(240, 248, 255, 0.36)');
+      bottomFrost.addColorStop(1, 'rgba(255, 255, 255, 0.78)');
+      ctx.fillStyle = bottomFrost;
+      ctx.fillRect(bx, by, bs, bs);
+
+      // Soft top icy rim highlight
+      const topFrost = ctx.createLinearGradient(bx, by, bx, by + bs * 0.24);
+      topFrost.addColorStop(0, 'rgba(255, 255, 255, 0.68)');
+      topFrost.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = topFrost;
+      ctx.fillRect(bx, by, bs, bs * 0.25);
+
+      // Soft side wall frost thickness
+      const leftFrost = ctx.createLinearGradient(bx, by, bx + bs * 0.22, by);
+      leftFrost.addColorStop(0, 'rgba(244, 251, 255, 0.56)');
+      leftFrost.addColorStop(1, 'rgba(244, 251, 255, 0)');
+      ctx.fillStyle = leftFrost;
+      ctx.fillRect(bx, by, bs * 0.24, bs);
+
+      const rightFrost = ctx.createLinearGradient(bx + bs, by, bx + bs * 0.78, by);
+      rightFrost.addColorStop(0, 'rgba(220, 238, 252, 0.48)');
+      rightFrost.addColorStop(1, 'rgba(220, 238, 252, 0)');
+      ctx.fillStyle = rightFrost;
+      ctx.fillRect(bx + bs * 0.76, by, bs * 0.24, bs);
+
+      // 3. Organic micro-frost crystals & tiny frozen air bubbles around the perimeter (kept away from center heart!)
+      const seedBase = type.charCodeAt(0) * 19;
+      for (let i = 0; i < 28; i++) {
+        const angle = frostHash(seedBase + i * 3.1) * Math.PI * 2;
+        const dist = bs * (0.33 + frostHash(seedBase + i * 7.3) * 0.16);
+        const fx = bx + bs * 0.5 + Math.cos(angle) * dist;
+        const fy = by + bs * 0.5 + Math.sin(angle) * dist;
+        const fr = Math.max(0.55, bs * (0.016 + frostHash(seedBase + i * 11.7) * 0.032));
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.22 + frostHash(seedBase + i * 5.9) * 0.44})`;
+        ctx.beginPath();
+        ctx.arc(fx, fy, fr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Subtle inner shadow groove around the clear center pocket
+      drawRoundRect(ctx, bx + bs * 0.11, by + bs * 0.11, bs * 0.78, bs * 0.78, radius * 0.65);
+      ctx.strokeStyle = 'rgba(20, 42, 70, 0.16)';
+      ctx.lineWidth = Math.max(1, bs * 0.04);
+      ctx.stroke();
+
+      // 4. Plump, Glossy 3D Jewel Heart Frozen Clearly in the Center (zero haze/reflection over it!)
+      const cx = bx + bs * 0.5;
+      const cy = by + bs * 0.51;
+      const hSize = bs * 0.58;
+
+      ctx.save();
+      // Soft colored glow radiating behind the heart
+      ctx.shadowColor = style.glow;
+      ctx.shadowBlur = Math.max(5, bs * 0.24);
+      drawHeartPath(ctx, cx, cy, hSize);
+      const heartGrad = ctx.createRadialGradient(
+        cx - hSize * 0.14, cy - hSize * 0.16, hSize * 0.05,
+        cx, cy + hSize * 0.08, hSize * 0.68
+      );
+      heartGrad.addColorStop(0, style.heartLight);
+      heartGrad.addColorStop(0.42, style.heart);
+      heartGrad.addColorStop(1, style.heartDeep);
+      ctx.globalAlpha = 0.76;
+      ctx.fillStyle = heartGrad;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Subtle translucent rim contour on heart edge
+      drawHeartPath(ctx, cx, cy, hSize);
+      ctx.strokeStyle = style.heartDeep;
+      ctx.lineWidth = Math.max(0.75, bs * 0.028);
+      ctx.globalAlpha = 0.45;
+      ctx.stroke();
+      ctx.globalAlpha = 0.9;
+
+      // Crisp curved candy-glass specular highlights on both upper lobes
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.beginPath();
+      ctx.ellipse(cx - hSize * 0.22, cy - hSize * 0.15, hSize * 0.11, hSize * 0.065, -0.55, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(cx + hSize * 0.21, cy - hSize * 0.16, hSize * 0.075, hSize * 0.042, 0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore(); // end interior clip
+
+      // 5. Crisp frosted outer ice-cube contour
+      drawRoundRect(ctx, bx + 0.5, by + 0.5, bs - 1, bs - 1, radius);
+      ctx.strokeStyle = 'rgba(240, 250, 255, 0.86)';
+      ctx.lineWidth = Math.max(1.0, bs * 0.036);
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Cap cache size cleanly
+      if (iceSpriteCache.size > 42) iceSpriteCache.clear();
+      iceSpriteCache.set(key, c);
+      return c;
+    }
+
+    function drawIceHeartCube(ctx, x, y, size, type, alpha = 1, isGhost = false) {
+      const style = PIECE_STYLES[type];
+      if (!style) return;
+
+      if (isGhost) {
+        const pad = Math.max(1.2, size * 0.04);
+        const bx = x + pad;
+        const by = y + pad;
+        const bs = size - pad * 2;
+        const radius = Math.max(3.2, bs * 0.21);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        drawRoundRect(ctx, bx, by, bs, bs, radius);
+        ctx.fillStyle = 'rgba(205, 236, 255, 0.12)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(225, 246, 255, 0.48)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+        drawHeartPath(ctx, bx + bs / 2, by + bs * 0.51, bs * 0.44);
+        ctx.strokeStyle = style.heart;
+        ctx.lineWidth = 1.25;
+        ctx.globalAlpha = 0.62;
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      const sprite = getIceCubeSprite(type, Math.round(size));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(sprite, x, y, size, size);
+      ctx.restore();
+    }
+
+    // Procedural photorealistic carved solid-ice container walls around the Tetris board
+    function renderCarvedIceContainer() {
+      const frame = el('boardFrame');
+      const canvas = el('iceFrameCanvas');
+      if (!frame || !canvas) return;
+      const rect = frame.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = rect.width + 12;
+      const h = rect.height + 12;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const wall = window.innerWidth <= 820 ? 15 : 24;
+      const outerPad = 4;
+
+      // Build organic slightly rough-hewn outer ice block path
+      const traceRoughIceRect = (x0, y0, rw, rh, jitter) => {
+        const pts = [];
+        const segsX = 14;
+        const segsY = 26;
+        for (let i = 0; i <= segsX; i++) {
+          const t = i / segsX;
+          pts.push([x0 + t * rw, y0 + (frostHash(i * 1.7 + 3) - 0.5) * jitter]);
+        }
+        for (let i = 1; i <= segsY; i++) {
+          const t = i / segsY;
+          pts.push([x0 + rw + (frostHash(i * 2.3 + 41) - 0.5) * jitter, y0 + t * rh]);
+        }
+        for (let i = 1; i <= segsX; i++) {
+          const t = 1 - i / segsX;
+          pts.push([x0 + t * rw, y0 + rh + (frostHash(i * 3.1 + 89) - 0.5) * jitter]);
+        }
+        for (let i = 1; i < segsY; i++) {
+          const t = 1 - i / segsY;
+          pts.push([x0 + (frostHash(i * 2.9 + 131) - 0.5) * jitter, y0 + t * rh]);
+        }
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.closePath();
+      };
+
+      // Clip to the solid ice frame ring (outer rough ice minus inner board cutout)
+      ctx.save();
+      traceRoughIceRect(outerPad, outerPad, w - outerPad * 2, h - outerPad * 2, 3.2);
+      const ix = outerPad + wall;
+      const iy = outerPad + wall;
+      const iw = w - (outerPad + wall) * 2;
+      const ih = h - (outerPad + wall) * 2;
+      // Cut out inner rectangle (counter-clockwise for evenodd clip)
+      ctx.rect(ix, iy, iw, ih);
+      ctx.clip('evenodd');
+
+      // 1. Thick frosted glacier ice base gradient (warm rose-tint left bounce, cool arctic blue right)
+      const wallGrad = ctx.createLinearGradient(0, 0, w, h);
+      wallGrad.addColorStop(0, 'rgba(218, 236, 250, 0.72)');
+      wallGrad.addColorStop(0.28, 'rgba(166, 204, 232, 0.56)');
+      wallGrad.addColorStop(0.55, 'rgba(206, 230, 248, 0.66)');
+      wallGrad.addColorStop(0.82, 'rgba(154, 198, 230, 0.60)');
+      wallGrad.addColorStop(1, 'rgba(222, 240, 252, 0.76)');
+      ctx.fillStyle = wallGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle pink romantic ambient bounce on lower-left ice wall (just like reference photo)
+      const pinkBounce = ctx.createRadialGradient(wall, h * 0.84, 8, wall, h * 0.84, h * 0.42);
+      pinkBounce.addColorStop(0, 'rgba(255, 168, 198, 0.34)');
+      pinkBounce.addColorStop(1, 'rgba(255, 168, 198, 0)');
+      ctx.fillStyle = pinkBounce;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Layered organic frozen frost pockets & cloudy snow patches
+      for (let i = 0; i < 110; i++) {
+        const px = frostHash(i * 4.3 + 7) * w;
+        const py = frostHash(i * 6.7 + 19) * h;
+        const rx = 5 + frostHash(i * 8.1 + 31) * 18;
+        const ry = 5 + frostHash(i * 9.3 + 53) * 22;
+        ctx.fillStyle = `rgba(244, 251, 255, ${0.06 + frostHash(i * 5.1) * 0.14})`;
+        ctx.beginPath();
+        ctx.ellipse(px, py, rx, ry, frostHash(i * 2.1) * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Internal glacial crystal fracture lines & striations along the carved ice walls
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.44)';
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 42; i++) {
+        const onSide = i % 4;
+        let sx, sy, ex, ey;
+        if (onSide === 0) { // Left wall
+          sx = outerPad + frostHash(i * 3.7) * wall;
+          sy = outerPad + frostHash(i * 5.3) * (h - outerPad * 2);
+          ex = sx + (frostHash(i * 7.1) - 0.35) * 14;
+          ey = sy + (frostHash(i * 11.3) - 0.5) * 34;
+        } else if (onSide === 1) { // Right wall
+          sx = w - outerPad - frostHash(i * 3.7) * wall;
+          sy = outerPad + frostHash(i * 5.3) * (h - outerPad * 2);
+          ex = sx - (frostHash(i * 7.1) - 0.35) * 14;
+          ey = sy + (frostHash(i * 11.3) - 0.5) * 34;
+        } else if (onSide === 2) { // Top wall
+          sx = outerPad + frostHash(i * 5.3) * (w - outerPad * 2);
+          sy = outerPad + frostHash(i * 3.7) * wall;
+          ex = sx + (frostHash(i * 11.3) - 0.5) * 34;
+          ey = sy + (frostHash(i * 7.1) - 0.35) * 14;
+        } else { // Bottom wall
+          sx = outerPad + frostHash(i * 5.3) * (w - outerPad * 2);
+          sy = h - outerPad - frostHash(i * 3.7) * wall;
+          ex = sx + (frostHash(i * 11.3) - 0.5) * 34;
+          ey = sy - (frostHash(i * 7.1) - 0.35) * 14;
+        }
+        ctx.lineWidth = 0.6 + frostHash(i * 9.7) * 1.1;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+      }
+
+      // 4. Crisp specular icy ridge along inner & outer borders
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 2.2;
+      ctx.strokeRect(ix - 1, iy - 1, iw + 2, ih + 2);
+
+      ctx.strokeStyle = 'rgba(28, 64, 102, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(ix + 1.5, iy + 1.5, iw - 3, ih - 3);
+
+      ctx.restore(); // end ice ring clip
+
+      // Crisp bright frosted edge around the outer carved silhouette
+      ctx.save();
+      traceRoughIceRect(outerPad, outerPad, w - outerPad * 2, h - outerPad * 2, 3.2);
+      ctx.strokeStyle = 'rgba(235, 248, 255, 0.78)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ============================================================
+       6. TETRIS CORE ENGINE, PARTICLES & GAME STATE
+       ============================================================ */
+    const gameCanvas = document.getElementById('gameCanvas');
+    const gameCtx = gameCanvas.getContext('2d');
+    const nextCanvas = document.getElementById('nextCanvas');
+    const holdCanvas = document.getElementById('holdCanvas');
+    const mNextCanvas = document.getElementById('mNextCanvas');
+    const mHoldCanvas = document.getElementById('mHoldCanvas');
+
+    let cellSize = 28;
+    let board = [];
+    let bag = [];
+    let current = null;
+    let nextType = null;
+    let holdType = null;
+    let canHold = true;
+
+    let score = 0;
+    let lines = 0;
+    let level = 1;
+    let combo = -1;
+    let messageCounter = 0;
+
+    let gameState = 'home'; // 'home' | 'playing' | 'paused' | 'gameover'
+    let dropTimer = 0;
+    let lockTimer = 0;
+    let clearingRows = [];
+    let clearAnimTimer = 0;
+    const CLEAR_ANIM_DURATION = 0.28;
+
+    let particles = [];
+    let floatingTexts = [];
+    let boardShake = 0;
+
+    function createEmptyBoard() {
+      return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+    }
+
+    function refillBag() {
+      const items = [...PIECE_KEYS];
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      bag.push(...items);
+    }
+
+    function popFromBag() {
+      if (bag.length < 3) refillBag();
+      return bag.shift();
+    }
+
+    function cloneMatrix(m) {
+      return m.map(r => [...r]);
+    }
+
+    function rotateMatrixCW(m) {
+      const n = m.length;
+      const out = Array.from({ length: n }, () => Array(n).fill(0));
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          out[c][n - 1 - r] = m[r][c];
+        }
+      }
+      return out;
+    }
+
+    function collides(matrix, px, py) {
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          if (!matrix[r][c]) continue;
+          const nx = px + c;
+          const ny = py + r;
+          if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+          if (ny >= 0 && board[ny][nx]) return true;
+        }
+      }
+      return false;
+    }
+
+    // Smart Gap-Filler: analyzes the current board and picks the piece that best fills gaps & clears lines
+    function evaluateBoardMetrics(grid) {
+      let holes = 0;
+      let aggHeight = 0;
+      let bumpiness = 0;
+      const heights = new Array(COLS).fill(0);
+
+      for (let c = 0; c < COLS; c++) {
+        let seenBlock = false;
+        for (let r = 0; r < ROWS; r++) {
+          if (grid[r][c]) {
+            if (!seenBlock) {
+              heights[c] = ROWS - r;
+              seenBlock = true;
+            }
+          } else if (seenBlock) {
+            holes++;
+          }
+        }
+        aggHeight += heights[c];
+        if (c > 0) bumpiness += Math.abs(heights[c] - heights[c - 1]);
+      }
+      return { holes, aggHeight, bumpiness };
+    }
+
+    function pickGapFillingPiece(recentType = null) {
+      let occupied = 0;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (board[r][c]) occupied++;
+        }
+      }
+      // On an empty board, start with varied pieces from the 7-bag
+      if (occupied < 2) return popFromBag();
+
+      let bestType = null;
+      let bestScore = -Infinity;
+
+      for (const type of PIECE_KEYS) {
+        let mat = cloneMatrix(SHAPES[type]);
+        const maxRot = type === 'O' ? 1 : (type === 'I' || type === 'S' || type === 'Z' ? 2 : 4);
+        let typeBest = -Infinity;
+
+        for (let rot = 0; rot < maxRot; rot++) {
+          if (rot > 0) mat = rotateMatrixCW(mat);
+          const mLen = mat.length;
+
+          for (let px = -2; px < COLS + 1; px++) {
+            // Find valid drop position
+            let py = type === 'I' ? -1 : 0;
+            if (collides(mat, px, py)) continue;
+            while (!collides(mat, px, py + 1)) py++;
+
+            // Simulate placing the piece & clearing any completed rows
+            const sim = board.map(row => row.slice());
+            let touches = 0;
+            let outOfTop = false;
+            for (let r = 0; r < mLen; r++) {
+              for (let c = 0; c < mLen; c++) {
+                if (!mat[r][c]) continue;
+                const ny = py + r;
+                const nx = px + c;
+                if (ny < 0) { outOfTop = true; break; }
+                sim[ny][nx] = type;
+                // Reward snug gap-filling contact with walls, floor, and neighboring blocks
+                if (ny === ROWS - 1 || board[ny + 1][nx]) touches += 2;
+                if (nx === 0 || board[ny][nx - 1]) touches += 1.5;
+                if (nx === COLS - 1 || board[ny][nx + 1]) touches += 1.5;
+              }
+              if (outOfTop) break;
+            }
+            if (outOfTop) continue;
+
+            let cleared = 0;
+            for (let r = ROWS - 1; r >= 0; r--) {
+              if (sim[r].every(cell => cell !== null)) {
+                sim.splice(r, 1);
+                sim.unshift(new Array(COLS).fill(null));
+                cleared++;
+                r++;
+              }
+            }
+
+            const m = evaluateBoardMetrics(sim);
+            const placementScore =
+              cleared * 160 +
+              touches * 3.2 -
+              m.holes * 42 -
+              m.bumpiness * 4.5 -
+              m.aggHeight * 1.4;
+
+            if (placementScore > typeBest) typeBest = placementScore;
+          }
+        }
+
+        // Gentle variety nudge when two pieces fit nearly equally well
+        if (type === recentType) typeBest -= 4.5;
+        typeBest += Math.random() * 1.5;
+
+        if (typeBest > bestScore) {
+          bestScore = typeBest;
+          bestType = type;
+        }
+      }
+
+      return bestType || popFromBag();
+    }
+
+    function spawnPiece(explicitType = null) {
+      const type = explicitType || nextType || pickGapFillingPiece();
+      if (!explicitType) nextType = pickGapFillingPiece(type);
+      const matrix = cloneMatrix(SHAPES[type]);
+      const x = Math.floor((COLS - matrix[0].length) / 2);
+      const y = type === 'I' ? -1 : 0;
+      current = { type, matrix, x, y, rotIndex: 0 };
+      dropTimer = 0;
+      lockTimer = 0;
+      aiPlan = null;
+
+      if (collides(current.matrix, current.x, current.y)) {
+        triggerGameOver();
+      }
+      renderPreviews();
+    }
+
+    function getDropIntervalMs() {
+      const cfg = SPEED_CONFIG[store.speed] || SPEED_CONFIG.slow;
+      return Math.max(cfg.min, cfg.base - (level - 1) * cfg.step);
+    }
+
+    function movePiece(dx, dy, isUser = false) {
+      if (!current || gameState !== 'playing' || clearingRows.length > 0) return false;
+      if (!collides(current.matrix, current.x + dx, current.y + dy)) {
+        current.x += dx;
+        current.y += dy;
+        if (dx !== 0 && isUser) {
+          audio.playMove();
+          lockTimer = Math.max(0, lockTimer - 0.08);
+        }
+        if (dy > 0 && isUser) {
+          score += 1;
+          updateScoreHUD();
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function rotatePiece() {
+      if (!current || gameState !== 'playing' || clearingRows.length > 0) return;
+      if (current.type === 'O') {
+        audio.playRotate();
+        return;
+      }
+      const rotated = rotateMatrixCW(current.matrix);
+      const kicks = [
+        [0, 0], [-1, 0], [1, 0], [0, -1], [-2, 0], [2, 0], [-1, -1], [1, -1]
+      ];
+      for (const [kx, ky] of kicks) {
+        if (!collides(rotated, current.x + kx, current.y + ky)) {
+          current.matrix = rotated;
+          current.rotIndex = ((current.rotIndex || 0) + 1) % 4;
+          current.x += kx;
+          current.y += ky;
+          lockTimer = Math.max(0, lockTimer - 0.12);
+          audio.playRotate();
+          return;
+        }
+      }
+    }
+
+    function getGhostY() {
+      if (!current) return 0;
+      let gy = current.y;
+      while (!collides(current.matrix, current.x, gy + 1)) gy++;
+      return gy;
+    }
+
+    function hardDrop() {
+      if (!current || gameState !== 'playing' || clearingRows.length > 0) return;
+      const startY = current.y;
+      const targetY = getGhostY();
+      const dist = Math.max(0, targetY - startY);
+      current.y = targetY;
+      score += dist * 2;
+
+      // Spawn subtle falling frost trail sparkles
+      const style = PIECE_STYLES[current.type];
+      for (let r = 0; r < current.matrix.length; r++) {
+        for (let c = 0; c < current.matrix[r].length; c++) {
+          if (current.matrix[r][c]) {
+            const px = (current.x + c + 0.5) * cellSize;
+            const py = (current.y + r + 0.5) * cellSize;
+            spawnSparkles(px, py, style.heart, 2);
+          }
+        }
+      }
+
+      boardShake = Math.min(5, 2 + dist * 0.14);
+      audio.playDrop();
+      lockCurrentPiece();
+    }
+
+    function holdCurrentPiece() {
+      if (!current || !canHold || gameState !== 'playing' || clearingRows.length > 0) return;
+      canHold = false;
+      const oldType = current.type;
+      if (holdType) {
+        const swapType = holdType;
+        holdType = oldType;
+        spawnPiece(swapType);
+      } else {
+        holdType = oldType;
+        spawnPiece();
+      }
+      audio.playHold();
+      renderPreviews();
+    }
+
+    function lockCurrentPiece() {
+      if (!current) return;
+      for (let r = 0; r < current.matrix.length; r++) {
+        for (let c = 0; c < current.matrix[r].length; c++) {
+          if (!current.matrix[r][c]) continue;
+          const by = current.y + r;
+          const bx = current.x + c;
+          if (by < 0) {
+            triggerGameOver();
+            return;
+          }
+          board[by][bx] = current.type;
+        }
+      }
+
+      canHold = true;
+      current = null;
+
+      // Detect completed rows
+      const fullRows = [];
+      for (let r = 0; r < ROWS; r++) {
+        if (board[r].every(cell => cell !== null)) {
+          fullRows.push(r);
+        }
+      }
+
+      if (fullRows.length > 0) {
+        clearingRows = fullRows;
+        clearAnimTimer = CLEAR_ANIM_DURATION;
+        audio.playLineClear(fullRows.length);
+
+        // Emit rich heart & sparkling ice particles along cleared lines
+        fullRows.forEach(rowIdx => {
+          for (let c = 0; c < COLS; c++) {
+            const type = board[rowIdx][c] || 'Z';
+            const style = PIECE_STYLES[type];
+            const px = (c + 0.5) * cellSize;
+            const py = (rowIdx + 0.5) * cellSize;
+            spawnHeartBurst(px, py, style.heart, fullRows.length >= 2 ? 3 : 2);
+            spawnSparkles(px, py, '#ffffff', fullRows.length >= 4 ? 5 : 3);
+          }
+        });
+        boardShake = fullRows.length >= 4 ? 9 : fullRows.length * 2.4;
+      } else {
+        combo = -1;
+        updateScoreHUD();
+        spawnPiece();
+      }
+    }
+
+    function finalizeLineClear() {
+      const cleared = clearingRows.length;
+      if (cleared === 0) return;
+
+      // Remove cleared rows from bottom up
+      for (let i = clearingRows.length - 1; i >= 0; i--) {
+        board.splice(clearingRows[i], 1);
+      }
+      while (board.length < ROWS) {
+        board.unshift(Array(COLS).fill(null));
+      }
+
+      combo += 1;
+      const basePoints = [0, 100, 300, 500, 800][cleared] || 1000;
+      const comboBonus = combo > 0 ? combo * 50 * level : 0;
+      const gained = basePoints * level + comboBonus;
+      score += gained;
+      lines += cleared;
+
+      const prevLevel = level;
+      level = Math.floor(lines / 10) + 1;
+
+      if (level > prevLevel) {
+        audio.playLevelUp();
+        showComboBanner(`Level ${level} ✨ Winter Magic!`);
+      } else if (cleared >= 4) {
+        showComboBanner('TRUE LOVE TETRIS! ❤️❄️');
+      } else if (cleared === 3) {
+        showComboBanner('Triple Sparkle! ✨💕');
+      } else if (cleared === 2) {
+        showComboBanner('Double Love! 💕');
+      } else if (combo >= 2) {
+        showComboBanner(`${combo + 1}x Love Combo! ❤️`);
+      }
+
+      // Show floating score gain on canvas
+      floatingTexts.push({
+        x: (COLS * cellSize) / 2,
+        y: Math.max(40, clearingRows[0] * cellSize),
+        text: `+${gained}`,
+        color: cleared >= 4 ? '#ffd479' : '#ffe4f0',
+        life: 0,
+        maxLife: 1.05
+      });
+
+      // Romantic messages on multi-line clears or periodically every 2 clears
+      messageCounter += 1;
+      if (cleared >= 2 || messageCounter % 2 === 1) {
+        const msg = ROMANTIC_MESSAGES[(messageCounter - 1) % ROMANTIC_MESSAGES.length];
+        showRomanticBanner(msg);
+      }
+
+      checkAchievements(cleared);
+      clearingRows = [];
+      updateScoreHUD();
+      spawnPiece();
+    }
+
+    function checkAchievements(clearedNow) {
+      const unlock = (id) => {
+        if (store.achievements.includes(id)) return;
+        store.achievements.push(id);
+        saveStore();
+        const ach = ACHIEVEMENTS.find(a => a.id === id);
+        if (ach) {
+          audio.playAchievement();
+          showAchievementToast(ach);
+        }
+        renderAchievements();
+      };
+
+      if (lines >= 1) unlock('first_line');
+      if (clearedNow >= 2) unlock('double_love');
+      if (clearedNow >= 4) unlock('true_love');
+      if (combo >= 2) unlock('combo_3');
+      if (level >= 3) unlock('level_3');
+      if (score >= 2500) unlock('score_2500');
+      if (lines >= 30) unlock('lines_30');
+      if (score >= 10000) unlock('score_10000');
+    }
+
+    function spawnHeartBurst(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * (0.15 + Math.random() * 0.7);
+        const spd = 45 + Math.random() * 115;
+        particles.push({
+          kind: 'heart',
+          x, y,
+          vx: Math.cos(angle) * spd + (Math.random() - 0.5) * 40,
+          vy: Math.sin(angle) * spd - 20,
+          size: 7 + Math.random() * 7,
+          color,
+          rot: (Math.random() - 0.5) * 0.6,
+          vrot: (Math.random() - 0.5) * 2.2,
+          life: 0,
+          maxLife: 0.75 + Math.random() * 0.55
+        });
+      }
+    }
+
+    function spawnSparkles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = 30 + Math.random() * 95;
+        particles.push({
+          kind: 'ice',
+          x, y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd - 15,
+          size: 2.2 + Math.random() * 3.5,
+          color,
+          life: 0,
+          maxLife: 0.45 + Math.random() * 0.45
+        });
+      }
+    }
+
+    /* ============================================================
+       7. CANVAS RENDERING (MAIN BOARD + PREVIEWS)
+       ============================================================ */
+    function resizeBoardCanvas() {
+      const isMobile = window.innerWidth <= 820;
+      const availH = isMobile
+        ? window.innerHeight - 236
+        : Math.min(window.innerHeight - 92, 650);
+      const availW = isMobile
+        ? window.innerWidth - 36
+        : Math.min(window.innerWidth - 470, 380);
+
+      const sizeByH = Math.floor(availH / ROWS);
+      const sizeByW = Math.floor(availW / COLS);
+      cellSize = Math.max(16, Math.min(32, sizeByH, sizeByW));
+
+      const w = cellSize * COLS;
+      const h = cellSize * ROWS;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      gameCanvas.style.width = `${w}px`;
+      gameCanvas.style.height = `${h}px`;
+      gameCanvas.width = Math.floor(w * dpr);
+      gameCanvas.height = Math.floor(h * dpr);
+      gameCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      requestAnimationFrame(renderCarvedIceContainer);
+    }
+
+    function renderPreviewOn(canvas, type) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      if (!type) return;
+
+      const mat = SHAPES[type];
+      // Find tight bounding box of active cells
+      let minR = 99, maxR = -1, minC = 99, maxC = -1;
+      for (let r = 0; r < mat.length; r++) {
+        for (let c = 0; c < mat[r].length; c++) {
+          if (mat[r][c]) {
+            minR = Math.min(minR, r); maxR = Math.max(maxR, r);
+            minC = Math.min(minC, c); maxC = Math.max(maxC, c);
+          }
+        }
+      }
+      const cols = maxC - minC + 1;
+      const rows = maxR - minR + 1;
+      const block = Math.floor(Math.min((w - 24) / cols, (h - 20) / rows, 42));
+      const ox = Math.floor((w - cols * block) / 2);
+      const oy = Math.floor((h - rows * block) / 2);
+
+      for (let r = minR; r <= maxR; r++) {
+        for (let c = minC; c <= maxC; c++) {
+          if (mat[r][c]) {
+            drawIceHeartCube(ctx, ox + (c - minC) * block, oy + (r - minR) * block, block, type, 1, false);
+          }
+        }
+      }
+    }
+
+    function renderPreviews() {
+      renderPreviewOn(nextCanvas, nextType);
+      renderPreviewOn(holdCanvas, holdType);
+      renderPreviewOn(mNextCanvas, nextType);
+      renderPreviewOn(mHoldCanvas, holdType);
+    }
+
+    function drawBoard(dt) {
+      const w = cellSize * COLS;
+      const h = cellSize * ROWS;
+      gameCtx.clearRect(0, 0, w, h);
+
+      gameCtx.save();
+      if (boardShake > 0.1) {
+        const sx = (Math.random() - 0.5) * boardShake;
+        const sy = (Math.random() - 0.5) * boardShake;
+        gameCtx.translate(sx, sy);
+        boardShake = Math.max(0, boardShake - dt * 24);
+      }
+
+      // Crisp etched icy grid lines matching the carved slate-ice chamber
+      gameCtx.strokeStyle = 'rgba(195, 224, 245, 0.22)';
+      gameCtx.lineWidth = 1;
+      for (let c = 1; c < COLS; c++) {
+        const x = c * cellSize + 0.5;
+        gameCtx.beginPath();
+        gameCtx.moveTo(x, 0);
+        gameCtx.lineTo(x, h);
+        gameCtx.stroke();
+      }
+      for (let r = 1; r < ROWS; r++) {
+        const y = r * cellSize + 0.5;
+        gameCtx.beginPath();
+        gameCtx.moveTo(0, y);
+        gameCtx.lineTo(w, y);
+        gameCtx.stroke();
+      }
+
+      // Locked board blocks
+      for (let r = 0; r < ROWS; r++) {
+        const isClearing = clearingRows.includes(r);
+        for (let c = 0; c < COLS; c++) {
+          const type = board[r][c];
+          if (!type) continue;
+          if (isClearing) {
+            const p = Math.max(0, clearAnimTimer / CLEAR_ANIM_DURATION);
+            drawIceHeartCube(gameCtx, c * cellSize, r * cellSize, cellSize, type, p, false);
+            // Sparkling white-gold flash overlay
+            gameCtx.save();
+            gameCtx.fillStyle = `rgba(255, 244, 224, ${p * 0.78})`;
+            gameCtx.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
+            gameCtx.restore();
+          } else {
+            drawIceHeartCube(gameCtx, c * cellSize, r * cellSize, cellSize, type, 1, false);
+          }
+        }
+      }
+
+      // Ghost & Active Piece
+      if (current && clearingRows.length === 0) {
+        if (store.ghostEnabled) {
+          const gy = getGhostY();
+          if (gy > current.y) {
+            for (let r = 0; r < current.matrix.length; r++) {
+              for (let c = 0; c < current.matrix[r].length; c++) {
+                if (!current.matrix[r][c]) continue;
+                const py = gy + r;
+                if (py >= 0) {
+                  drawIceHeartCube(gameCtx, (current.x + c) * cellSize, py * cellSize, cellSize, current.type, 1, true);
+                }
+              }
+            }
+          }
+        }
+
+        for (let r = 0; r < current.matrix.length; r++) {
+          for (let c = 0; c < current.matrix[r].length; c++) {
+            if (!current.matrix[r][c]) continue;
+            const py = current.y + r;
+            if (py >= 0) {
+              drawIceHeartCube(gameCtx, (current.x + c) * cellSize, py * cellSize, cellSize, current.type, 1, false);
+            }
+          }
+        }
+      }
+
+      // Line-clear heart & ice particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) {
+          particles.splice(i, 1);
+          continue;
+        }
+        p.vy += 170 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        const alpha = 1 - p.life / p.maxLife;
+
+        gameCtx.save();
+        gameCtx.globalAlpha = alpha;
+        gameCtx.translate(p.x, p.y);
+        if (p.kind === 'heart') {
+          p.rot += p.vrot * dt;
+          gameCtx.rotate(p.rot);
+          drawHeartPath(gameCtx, 0, 0, p.size * (0.75 + 0.35 * alpha));
+          gameCtx.fillStyle = p.color;
+          gameCtx.shadowColor = p.color;
+          gameCtx.shadowBlur = 8;
+          gameCtx.fill();
+        } else {
+          gameCtx.fillStyle = p.color;
+          gameCtx.shadowColor = '#bfe9ff';
+          gameCtx.shadowBlur = 6;
+          gameCtx.rotate(p.life * 6);
+          gameCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        }
+        gameCtx.restore();
+      }
+
+      // Floating score text
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.life += dt;
+        if (ft.life >= ft.maxLife) {
+          floatingTexts.splice(i, 1);
+          continue;
+        }
+        ft.y -= 34 * dt;
+        const alpha = 1 - ft.life / ft.maxLife;
+        gameCtx.save();
+        gameCtx.globalAlpha = alpha;
+        gameCtx.font = `800 ${Math.max(15, Math.floor(cellSize * 0.62))}px Inter, sans-serif`;
+        gameCtx.textAlign = 'center';
+        gameCtx.fillStyle = ft.color;
+        gameCtx.shadowColor = 'rgba(255, 107, 157, 0.75)';
+        gameCtx.shadowBlur = 10;
+        gameCtx.fillText(ft.text, ft.x, ft.y);
+        gameCtx.restore();
+      }
+
+      gameCtx.restore();
+    }
+
+    /* ============================================================
+       8. UI UPDATES, BANNERS, MODALS & GAME FLOW
+       ============================================================ */
+    const el = (id) => document.getElementById(id);
+
+    let romanticTimer = null;
+    function showRomanticBanner(text) {
+      const b = el('romanticBanner');
+      b.textContent = text;
+      b.classList.add('show');
+      clearTimeout(romanticTimer);
+      romanticTimer = setTimeout(() => b.classList.remove('show'), 2500);
+    }
+
+    let comboTimer = null;
+    function showComboBanner(text) {
+      const b = el('comboBanner');
+      b.textContent = text;
+      b.classList.add('show');
+      clearTimeout(comboTimer);
+      comboTimer = setTimeout(() => b.classList.remove('show'), 1900);
+    }
+
+    function showAchievementToast(ach) {
+      const stack = el('toastStack');
+      const div = document.createElement('div');
+      div.className = 'toast';
+      div.innerHTML = `<span style="font-size:20px">${ach.icon}</span><div><strong>Milestone: ${ach.title}</strong><div style="font-size:11px;color:#d9cce0">${ach.desc}</div></div>`;
+      stack.appendChild(div);
+      setTimeout(() => div.remove(), 3650);
+    }
+
+    function updateScoreHUD() {
+      if (score > store.bestScore) {
+        store.bestScore = score;
+        saveStore();
+      }
+      el('scoreVal').textContent = score.toLocaleString();
+      el('bestVal').textContent = store.bestScore.toLocaleString();
+      el('levelVal').textContent = level;
+      el('linesVal').textContent = lines;
+      el('mScore').textContent = score.toLocaleString();
+      el('mBest').textContent = store.bestScore.toLocaleString();
+      el('mLevel').textContent = level;
+      el('homeBestVal').textContent = store.bestScore.toLocaleString();
+    }
+
+    function syncSpeedUI() {
+      const cfg = SPEED_CONFIG[store.speed] || SPEED_CONFIG.slow;
+      el('speedBadge').textContent = cfg.label;
+      el('mSpeedBtn').textContent = cfg.short;
+      document.querySelectorAll('.speed-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.speed === store.speed);
+      });
+    }
+
+    function setSpeed(speedKey) {
+      if (!SPEED_CONFIG[speedKey]) return;
+      store.speed = speedKey;
+      saveStore();
+      syncSpeedUI();
+      audio.playClick();
+    }
+
+    function syncAudioUI() {
+      const mOn = store.musicEnabled;
+      const sOn = store.sfxEnabled;
+      const mPct = Math.round(store.musicVol * 100);
+      const sPct = Math.round(store.sfxVol * 100);
+
+      ['homeMusicToggle', 'modalMusicToggle'].forEach(id => {
+        const b = el(id);
+        b.textContent = mOn ? 'Music ON' : 'Music OFF';
+        b.classList.toggle('on', mOn);
+      });
+      ['homeSfxToggle', 'modalSfxToggle'].forEach(id => {
+        const b = el(id);
+        b.textContent = sOn ? 'SFX ON' : 'SFX OFF';
+        b.classList.toggle('on', sOn);
+      });
+      el('quickMusicBtn').textContent = mOn ? '🎵 Music' : '🔇 Muted';
+      el('homeMusicVol').value = mPct;
+      el('modalMusicVol').value = mPct;
+      el('homeSfxVol').value = sPct;
+      el('modalSfxVol').value = sPct;
+
+      const gBtn = el('ghostToggle');
+      gBtn.textContent = store.ghostEnabled ? 'ON' : 'OFF';
+      gBtn.classList.toggle('on', store.ghostEnabled);
+
+      audio.applyVolumes();
+    }
+
+    function renderAchievements() {
+      const list = el('achList');
+      list.innerHTML = '';
+      ACHIEVEMENTS.forEach(a => {
+        const unlocked = store.achievements.includes(a.id);
+        const item = document.createElement('div');
+        item.className = 'ach-item' + (unlocked ? ' unlocked' : '');
+        item.innerHTML = `
+          <div class="ach-icon">${unlocked ? a.icon : '🔒'}</div>
+          <div class="ach-info">
+            <strong>${a.title}</strong>
+            <span>${a.desc}</span>
+          </div>`;
+        list.appendChild(item);
+      });
+      el('homeAchCount').textContent = `${store.achievements.length}/${ACHIEVEMENTS.length}`;
+    }
+
+    function setOverlay(id, open) {
+      el(id).classList.toggle('open', open);
+    }
+
+    function closeAllOverlays() {
+      ['homeOverlay', 'pauseOverlay', 'settingsOverlay', 'achOverlay', 'gameOverOverlay'].forEach(id => setOverlay(id, false));
+    }
+
+    function startNewGame() {
+      audio.ensureContext();
+      if (store.musicEnabled) audio.startMusic();
+      audio.playClick();
+
+      board = createEmptyBoard();
+      bag = [];
+      holdType = null;
+      canHold = true;
+      nextType = popFromBag();
+      score = 0;
+      lines = 0;
+      level = 1;
+      combo = -1;
+      messageCounter = 0;
+      clearingRows = [];
+      particles = [];
+      floatingTexts = [];
+      boardShake = 0;
+
+      closeAllOverlays();
+      gameState = 'playing';
+      el('pauseBtn').textContent = '⏸ Pause';
+      el('mPauseBtn').textContent = '⏸';
+      updateScoreHUD();
+      spawnPiece();
+      showRomanticBanner('Made with Love ❤️');
+    }
+
+    function togglePause() {
+      if (gameState === 'playing') {
+        gameState = 'paused';
+        el('pauseBtn').textContent = '▶ Resume';
+        el('mPauseBtn').textContent = '▶';
+        setOverlay('pauseOverlay', true);
+        audio.playClick();
+      } else if (gameState === 'paused') {
+        closeAllOverlays();
+        gameState = 'playing';
+        el('pauseBtn').textContent = '⏸ Pause';
+        el('mPauseBtn').textContent = '⏸';
+        audio.playClick();
+      }
+    }
+
+    function triggerGameOver() {
+      const wasBest = score > 0 && score >= store.bestScore;
+      if (score > store.bestScore) {
+        store.bestScore = score;
+        saveStore();
+      }
+      gameState = 'gameover';
+      audio.playGameOver();
+      updateScoreHUD();
+
+      el('goScore').textContent = score.toLocaleString();
+      el('goBest').textContent = store.bestScore.toLocaleString();
+      el('goLines').textContent = lines;
+      el('goLevel').textContent = level;
+      el('newBestBadge').style.display = wasBest ? 'block' : 'none';
+      el('gameOverQuote').textContent = `"${ROMANTIC_MESSAGES[Math.floor(Math.random() * ROMANTIC_MESSAGES.length)]}"`;
+      setOverlay('gameOverOverlay', true);
+    }
+
+    /* ============================================================
+       9. CONTROLS (KEYBOARD + TOUCH BUTTONS + SWIPE GESTURES)
+       ============================================================ */
+    const keyHeld = {};
+    let dasTimer = 0;
+    let arrTimer = 0;
+    let activeHoriz = 0;
+
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'Space', ' '].includes(e.key) || e.code === 'Space') {
+        e.preventDefault();
+      }
+
+      if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+        if (el('settingsOverlay').classList.contains('open')) {
+          closeSettingsModal();
+          return;
+        }
+        if (el('achOverlay').classList.contains('open')) {
+          setOverlay('achOverlay', false);
+          return;
+        }
+        if (gameState === 'playing' || gameState === 'paused') {
+          togglePause();
+        }
+        return;
+      }
+
+      if (gameState !== 'playing') return;
+
+      if (!e.repeat) {
+        if (e.key === 'ArrowLeft') {
+          activeHoriz = -1; dasTimer = 0; arrTimer = 0;
+          movePiece(-1, 0, true);
+        } else if (e.key === 'ArrowRight') {
+          activeHoriz = 1; dasTimer = 0; arrTimer = 0;
+          movePiece(1, 0, true);
+        } else if (e.key === 'ArrowUp') {
+          rotatePiece();
+        } else if (e.key === 'ArrowDown') {
+          keyHeld.down = true;
+          movePiece(0, 1, true);
+          dropTimer = 0;
+        } else if (e.code === 'Space' || e.key === ' ') {
+          hardDrop();
+        } else if (e.key === 'c' || e.key === 'C') {
+          holdCurrentPiece();
+        }
+      }
+      if (e.key === 'ArrowLeft') keyHeld.left = true;
+      if (e.key === 'ArrowRight') keyHeld.right = true;
+      if (e.key === 'ArrowDown') keyHeld.down = true;
+    }, { passive: false });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft') {
+        keyHeld.left = false;
+        activeHoriz = keyHeld.right ? 1 : 0;
+        dasTimer = 0;
+      }
+      if (e.key === 'ArrowRight') {
+        keyHeld.right = false;
+        activeHoriz = keyHeld.left ? -1 : 0;
+        dasTimer = 0;
+      }
+      if (e.key === 'ArrowDown') keyHeld.down = false;
+    });
+
+    // Touch buttons with press-and-hold repeat for directional buttons
+    function bindHoldButton(btnId, actionFn, repeatable = false) {
+      const btn = el(btnId);
+      let repeatInterval = null;
+      let startTimeout = null;
+
+      const start = (e) => {
+        e.preventDefault();
+        audio.ensureContext();
+        btn.classList.add('pressed');
+        actionFn();
+        if (repeatable) {
+          startTimeout = setTimeout(() => {
+            repeatInterval = setInterval(actionFn, 75);
+          }, 180);
+        }
+      };
+      const stop = () => {
+        btn.classList.remove('pressed');
+        clearTimeout(startTimeout);
+        clearInterval(repeatInterval);
+      };
+
+      btn.addEventListener('pointerdown', start);
+      btn.addEventListener('pointerup', stop);
+      btn.addEventListener('pointerleave', stop);
+      btn.addEventListener('pointercancel', stop);
+    }
+
+    bindHoldButton('tLeft', () => movePiece(-1, 0, true), true);
+    bindHoldButton('tRight', () => movePiece(1, 0, true), true);
+    bindHoldButton('tDown', () => { movePiece(0, 1, true); dropTimer = 0; }, true);
+    bindHoldButton('tRotate', () => rotatePiece(), false);
+    bindHoldButton('tHardDrop', () => hardDrop(), false);
+    bindHoldButton('tHold', () => holdCurrentPiece(), false);
+
+    // Hold via clicking/tapping the Hold preview boxes
+    el('holdBox').addEventListener('click', () => holdCurrentPiece());
+    el('mHoldCard').addEventListener('click', () => holdCurrentPiece());
+
+    // Intuitive Swipe & Tap Gestures directly on the Game Board
+    let touchStartX = 0, touchStartY = 0, touchLastX = 0, touchLastY = 0, touchStartTime = 0, touchMoved = false;
+    const boardInner = el('boardInner');
+
+    boardInner.addEventListener('touchstart', (e) => {
+      if (gameState !== 'playing' || e.touches.length !== 1) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      touchStartX = touchLastX = t.clientX;
+      touchStartY = touchLastY = t.clientY;
+      touchStartTime = performance.now();
+      touchMoved = false;
+    }, { passive: false });
+
+    boardInner.addEventListener('touchmove', (e) => {
+      if (gameState !== 'playing' || e.touches.length !== 1) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      const dx = t.clientX - touchLastX;
+      const dy = t.clientY - touchLastY;
+      const stepX = Math.max(22, cellSize * 0.95);
+      const stepY = Math.max(22, cellSize * 0.95);
+
+      if (Math.abs(dx) >= stepX) {
+        movePiece(dx > 0 ? 1 : -1, 0, true);
+        touchLastX = t.clientX;
+        touchMoved = true;
+      }
+      if (dy >= stepY) {
+        movePiece(0, 1, true);
+        dropTimer = 0;
+        touchLastY = t.clientY;
+        touchMoved = true;
+      }
+    }, { passive: false });
+
+    boardInner.addEventListener('touchend', (e) => {
+      if (gameState !== 'playing') return;
+      e.preventDefault();
+      const t = e.changedTouches[0];
+      const totalDx = t.clientX - touchStartX;
+      const totalDy = t.clientY - touchStartY;
+      const elapsed = performance.now() - touchStartTime;
+
+      if (!touchMoved && Math.abs(totalDx) < 16 && Math.abs(totalDy) < 16 && elapsed < 260) {
+        rotatePiece();
+      } else if (totalDy > 65 && elapsed < 240 && Math.abs(totalDy) > Math.abs(totalDx) * 1.5) {
+        hardDrop();
+      } else if (totalDy < -55 && elapsed < 280 && Math.abs(totalDy) > Math.abs(totalDx) * 1.4) {
+        holdCurrentPiece();
+      }
+    }, { passive: false });
+
+    /* ============================================================
+       10. BUTTON & SETTINGS EVENT WIRING
+       ============================================================ */
+    let settingsOpenedFrom = 'playing';
+
+    function openSettingsModal() {
+      audio.ensureContext();
+      audio.playClick();
+      settingsOpenedFrom = gameState;
+      if (gameState === 'playing') {
+        gameState = 'paused';
+      }
+      setOverlay('pauseOverlay', false);
+      setOverlay('settingsOverlay', true);
+    }
+
+    function closeSettingsModal() {
+      audio.playClick();
+      setOverlay('settingsOverlay', false);
+      if (settingsOpenedFrom === 'playing') {
+        gameState = 'playing';
+      } else if (settingsOpenedFrom === 'paused') {
+        setOverlay('pauseOverlay', true);
+      }
+    }
+
+    // Speed pills (Home, HUD, Settings modal)
+    document.querySelectorAll('.speed-pill').forEach(btn => {
+      btn.addEventListener('click', () => setSpeed(btn.dataset.speed));
+    });
+
+    // Mobile quick speed cycle button (changes speed live without resetting score!)
+    el('mSpeedBtn').addEventListener('click', () => {
+      const order = ['slow', 'medium', 'fast'];
+      const next = order[(order.indexOf(store.speed) + 1) % order.length];
+      setSpeed(next);
+    });
+
+    // Music & SFX toggles & sliders
+    function toggleMusic() {
+      audio.ensureContext();
+      store.musicEnabled = !store.musicEnabled;
+      saveStore();
+      syncAudioUI();
+      if (store.musicEnabled) audio.startMusic();
+      audio.playClick();
+    }
+
+    function toggleSfx() {
+      audio.ensureContext();
+      store.sfxEnabled = !store.sfxEnabled;
+      saveStore();
+      syncAudioUI();
+      if (store.sfxEnabled) audio.playClick();
+    }
+
+    el('homeMusicToggle').addEventListener('click', toggleMusic);
+    el('modalMusicToggle').addEventListener('click', toggleMusic);
+    el('quickMusicBtn').addEventListener('click', toggleMusic);
+    el('homeSfxToggle').addEventListener('click', toggleSfx);
+    el('modalSfxToggle').addEventListener('click', toggleSfx);
+
+    const onMusicSlider = (e) => {
+      audio.ensureContext();
+      store.musicVol = Number(e.target.value) / 100;
+      if (store.musicVol > 0 && !store.musicEnabled) {
+        store.musicEnabled = true;
+        audio.startMusic();
+      }
+      saveStore();
+      syncAudioUI();
+    };
+    const onSfxSlider = (e) => {
+      audio.ensureContext();
+      store.sfxVol = Number(e.target.value) / 100;
+      if (store.sfxVol > 0 && !store.sfxEnabled) store.sfxEnabled = true;
+      saveStore();
+      syncAudioUI();
+    };
+
+    el('homeMusicVol').addEventListener('input', onMusicSlider);
+    el('modalMusicVol').addEventListener('input', onMusicSlider);
+    el('homeSfxVol').addEventListener('input', onSfxSlider);
+    el('modalSfxVol').addEventListener('input', onSfxSlider);
+
+    el('ghostToggle').addEventListener('click', () => {
+      store.ghostEnabled = !store.ghostEnabled;
+      saveStore();
+      syncAudioUI();
+      audio.playClick();
+    });
+
+    // Navigation & Modal Buttons
+    el('startGameBtn').addEventListener('click', () => { setAiEnabled(false, false); startNewGame(); });
+    el('pauseBtn').addEventListener('click', togglePause);
+    el('mPauseBtn').addEventListener('click', togglePause);
+    el('resumeBtn').addEventListener('click', togglePause);
+    el('settingsBtn').addEventListener('click', openSettingsModal);
+    el('mSettingsBtn').addEventListener('click', openSettingsModal);
+    el('pauseSettingsBtn').addEventListener('click', openSettingsModal);
+    el('closeSettingsBtn').addEventListener('click', closeSettingsModal);
+    el('saveCloseSettingsBtn').addEventListener('click', closeSettingsModal);
+
+    el('restartFromPauseBtn').addEventListener('click', startNewGame);
+    el('playAgainBtn').addEventListener('click', startNewGame);
+
+    function goHome() {
+      audio.playClick();
+      closeAllOverlays();
+      gameState = 'home';
+      setOverlay('homeOverlay', true);
+    }
+
+    el('homeFromPauseBtn').addEventListener('click', goHome);
+    el('goHomeBtn').addEventListener('click', goHome);
+
+    let achOpenedFrom = 'home';
+    function openAchievements() {
+      audio.ensureContext();
+      audio.playClick();
+      achOpenedFrom = gameState;
+      if (gameState === 'playing') gameState = 'paused';
+      renderAchievements();
+      setOverlay('achOverlay', true);
+    }
+    el('achievementsBtn').addEventListener('click', openAchievements);
+    el('homeAchBtn').addEventListener('click', openAchievements);
+    el('closeAchBtn').addEventListener('click', () => {
+      audio.playClick();
+      setOverlay('achOverlay', false);
+      if (achOpenedFrom === 'playing') gameState = 'playing';
+    });
+
+    /* ============================================================
+       11. THREE.JS WEBXR VR & AR ENGINE (META QUEST 3 + DESKTOP 3D)
+       ============================================================ */
+    const xrEngine = {
+      active: false,
+      mode: 'vr', // 'vr' | 'ar'
+      session: null,
+      renderer: null,
+      scene: null,
+      camera: null,
+      boardGroup: null,
+      starField: null,
+      snowPoints: null,
+      cellPool: [],
+      ghostPool: [],
+      hudCanvas: null,
+      hudCtx: null,
+      hudTex: null,
+      lastHudHash: '',
+      lastXrTime: 0,
+      orbitYaw: 0,
+      orbitPitch: 0.04,
+      dragging: false,
+      dragX: 0,
+      dragY: 0,
+      gpState: { stickTimer: 0, btnA: false, btnB: false, grip: false },
+      heartGeo: null,
+      cubeGeo: null,
+      edgeGeo: null,
+
+      initThree() {
+        if (this.renderer || typeof THREE === 'undefined') return;
+        const wrap = el('xrCanvasWrap');
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.xr.enabled = true;
+        wrap.innerHTML = '';
+        wrap.appendChild(renderer.domElement);
+        this.renderer = renderer;
+
+        const scene = new THREE.Scene();
+        this.scene = scene;
+
+        const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.05, 80);
+        camera.position.set(0, 1.48, 0.2);
+        this.camera = camera;
+
+        // Romantic winter lighting
+        const amb = new THREE.AmbientLight(0xd8eeff, 0.85);
+        scene.add(amb);
+        const dir1 = new THREE.DirectionalLight(0xffffff, 0.9);
+        dir1.position.set(2, 5, 3);
+        scene.add(dir1);
+        const pinkLight = new THREE.PointLight(0xff7aa8, 0.8, 12);
+        pinkLight.position.set(-2.2, 2.2, -1.2);
+        scene.add(pinkLight);
+        const iceLight = new THREE.PointLight(0x88dcff, 0.9, 12);
+        iceLight.position.set(2.2, 1.8, -1.2);
+        scene.add(iceLight);
+
+        // 3D Starfield (shown in VR, hidden in AR passthrough)
+        const starGeo = new THREE.BufferGeometry();
+        const starCount = 420;
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          const r = 12 + Math.random() * 18;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.random() * Math.PI * 0.65;
+          starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          starPos[i * 3 + 1] = 1.5 + r * Math.cos(phi);
+          starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const starMat = new THREE.PointsMaterial({ color: 0xfff0d8, size: 0.12, transparent: true, opacity: 0.85 });
+        this.starField = new THREE.Points(starGeo, starMat);
+        scene.add(this.starField);
+
+        // 3D Falling Snowflakes around the player
+        const snowGeo = new THREE.BufferGeometry();
+        const snowCount = 260;
+        const snowPos = new Float32Array(snowCount * 3);
+        for (let i = 0; i < snowCount; i++) {
+          snowPos[i * 3] = (Math.random() - 0.5) * 9;
+          snowPos[i * 3 + 1] = Math.random() * 5.2;
+          snowPos[i * 3 + 2] = -0.5 - Math.random() * 6.5;
+        }
+        snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+        const snowMat = new THREE.PointsMaterial({ color: 0xeaf8ff, size: 0.045, transparent: true, opacity: 0.78 });
+        this.snowPoints = new THREE.Points(snowGeo, snowMat);
+        scene.add(this.snowPoints);
+
+        // 3D Sculpted Ice Tetris Chamber at eye level
+        const CELL = 0.095;
+        const BW = COLS * CELL;
+        const BH = ROWS * CELL;
+        const boardGroup = new THREE.Group();
+        boardGroup.position.set(0, 1.44, -2.35);
+        scene.add(boardGroup);
+        this.boardGroup = boardGroup;
+
+        // Thick Carved Solid-Ice Chamber Pillars
+        const frameMat = new THREE.MeshPhongMaterial({
+          color: 0xd4eaf8,
+          emissive: 0x1d3f5e,
+          emissiveIntensity: 0.32,
+          transparent: true,
+          opacity: 0.62,
+          shininess: 65
+        });
+        const frameEdgeMat = new THREE.LineBasicMaterial({ color: 0xe6f9ff, transparent: true, opacity: 0.8 });
+        const addIcePillar = (w, h, d, x, y, z) => {
+          const g = new THREE.BoxGeometry(w, h, d);
+          const m = new THREE.Mesh(g, frameMat);
+          m.position.set(x, y, z);
+          m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), frameEdgeMat));
+          boardGroup.add(m);
+        };
+        const thick = 0.055;
+        addIcePillar(thick, BH + thick * 2, 0.14, -BW / 2 - thick / 2, 0, 0);
+        addIcePillar(thick, BH + thick * 2, 0.14,  BW / 2 + thick / 2, 0, 0);
+        addIcePillar(BW + thick * 2, thick, 0.14, 0,  BH / 2 + thick / 2, 0);
+        addIcePillar(BW + thick * 2, thick, 0.14, 0, -BH / 2 - thick / 2, 0);
+
+        // Dark frosted ice backing plane for crisp jewel-heart contrast
+        const backPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(BW, BH),
+          new THREE.MeshBasicMaterial({ color: 0x07162e, transparent: true, opacity: 0.62 })
+        );
+        backPlane.position.set(0, 0, -0.058);
+        boardGroup.add(backPlane);
+
+        // 3D Hanging Icicles along top & bottom of the ice chamber
+        const icicleMat = new THREE.MeshPhongMaterial({ color: 0xdff7ff, transparent: true, opacity: 0.65, shininess: 100 });
+        for (let i = 0; i < 9; i++) {
+          const ix = -BW / 2 + (i + 0.5) * (BW / 9);
+          const len = 0.06 + (i % 3) * 0.032;
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.016, len, 5), icicleMat);
+          cone.rotation.x = Math.PI;
+          cone.position.set(ix, -BH / 2 - thick - len / 2 + 0.01, 0.02);
+          boardGroup.add(cone);
+        }
+
+        // 3D Mistletoe & Red Bow Crown at top center of chamber
+        const bowGroup = new THREE.Group();
+        bowGroup.position.set(0, BH / 2 + thick + 0.065, 0.05);
+        const leafMat = new THREE.MeshPhongMaterial({ color: 0x267a56 });
+        const redMat = new THREE.MeshPhongMaterial({ color: 0xe6194b, emissive: 0x500618 });
+        const berryMat = new THREE.MeshPhongMaterial({ color: 0xf4fbff, emissive: 0x446688 });
+        [-1, 1].forEach(side => {
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), leafMat);
+          leaf.scale.set(1.6, 0.55, 0.25);
+          leaf.position.set(side * 0.095, -0.01, -0.01);
+          leaf.rotation.z = side * -0.35;
+          bowGroup.add(leaf);
+
+          const loop = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.016, 8, 16), redMat);
+          loop.scale.set(1.3, 0.85, 0.6);
+          loop.position.set(side * 0.052, 0.018, 0.02);
+          bowGroup.add(loop);
+        });
+        const knot = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), redMat);
+        knot.position.set(0, 0.016, 0.028);
+        bowGroup.add(knot);
+        [-0.025, 0, 0.025].forEach((bx, idx) => {
+          const berry = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), berryMat);
+          berry.position.set(bx, -0.048 - (idx === 1 ? 0.014 : 0), 0.02);
+          bowGroup.add(berry);
+        });
+        boardGroup.add(bowGroup);
+
+        // 3D Floating Score / Next / Hold HUD Panel beside the Ice Chamber
+        this.hudCanvas = document.createElement('canvas');
+        this.hudCanvas.width = 320;
+        this.hudCanvas.height = 460;
+        this.hudCtx = this.hudCanvas.getContext('2d');
+        this.hudTex = new THREE.CanvasTexture(this.hudCanvas);
+        const hudMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.62, 0.89),
+          new THREE.MeshBasicMaterial({ map: this.hudTex, transparent: true })
+        );
+        hudMesh.position.set(BW / 2 + 0.44, 0.22, 0.08);
+        hudMesh.rotation.y = -0.22;
+        boardGroup.add(hudMesh);
+
+        // Shared 3D Extruded Heart Geometry + Transparent Ice Cube Geometry
+        const hs = new THREE.Shape();
+        hs.moveTo(0, -0.024);
+        hs.bezierCurveTo(-0.032, -0.002, -0.031, 0.024, 0, 0.011);
+        hs.bezierCurveTo(0.031, 0.024, 0.032, -0.002, 0, -0.024);
+        this.heartGeo = new THREE.ExtrudeGeometry(hs, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.003, bevelSegments: 2 });
+        this.heartGeo.center();
+
+        this.cubeGeo = new THREE.BoxGeometry(CELL * 0.92, CELL * 0.92, CELL * 0.92);
+        this.edgeGeo = new THREE.EdgesGeometry(this.cubeGeo);
+
+        // Pre-allocate pool of 208 3D transparent ice-heart cubes for zero-GC 90fps VR/AR rendering
+        for (let i = 0; i < 208; i++) {
+          const group = new THREE.Group();
+          const iceMat = new THREE.MeshPhongMaterial({
+            color: 0xd8f4ff,
+            transparent: true,
+            opacity: 0.24,
+            depthWrite: false,
+            shininess: 30
+          });
+          const cubeMesh = new THREE.Mesh(this.cubeGeo, iceMat);
+          const edgeLines = new THREE.LineSegments(this.edgeGeo, new THREE.LineBasicMaterial({ color: 0xe0f8ff, transparent: true, opacity: 0.72 }));
+          const heartMat = new THREE.MeshPhongMaterial({ color: 0xe6194b, emissive: 0x55081c, shininess: 60, transparent: true, opacity: 0.76 });
+          const heartMesh = new THREE.Mesh(this.heartGeo, heartMat);
+          group.add(cubeMesh);
+          group.add(edgeLines);
+          group.add(heartMesh);
+          group.visible = false;
+          boardGroup.add(group);
+          this.cellPool.push({ group, iceMat, heartMat });
+        }
+
+        // Pre-allocate 4 ghost wireframe cubes
+        const ghostEdgeMat = new THREE.LineBasicMaterial({ color: 0xc2ecff, transparent: true, opacity: 0.45 });
+        for (let i = 0; i < 4; i++) {
+          const gLines = new THREE.LineSegments(this.edgeGeo, ghostEdgeMat);
+          gLines.visible = false;
+          boardGroup.add(gLines);
+          this.ghostPool.push(gLines);
+        }
+
+        // Desktop 3D preview mouse drag-to-look
+        renderer.domElement.addEventListener('pointerdown', (e) => {
+          this.dragging = true;
+          this.dragX = e.clientX;
+          this.dragY = e.clientY;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!this.dragging || !this.active || this.session) return;
+          this.orbitYaw = Math.max(-0.55, Math.min(0.55, this.orbitYaw + (e.clientX - this.dragX) * 0.004));
+          this.orbitPitch = Math.max(-0.28, Math.min(0.32, this.orbitPitch + (e.clientY - this.dragY) * 0.003));
+          this.dragX = e.clientX;
+          this.dragY = e.clientY;
+        });
+        window.addEventListener('pointerup', () => { this.dragging = false; });
+      },
+
+      updateHudTexture() {
+        if (!this.hudCtx) return;
+        const hash = `${score}|${store.bestScore}|${level}|${lines}|${store.speed}|${nextType}|${holdType}|${gameState}`;
+        if (hash === this.lastHudHash) return;
+        this.lastHudHash = hash;
+
+        const ctx = this.hudCtx;
+        ctx.clearRect(0, 0, 320, 460);
+        drawRoundRect(ctx, 8, 8, 304, 444, 24);
+        ctx.fillStyle = 'rgba(10, 22, 46, 0.82)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(205, 242, 255, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 28px Inter, sans-serif';
+        ctx.fillText('Love Tetris ❤️', 160, 52);
+
+        ctx.fillStyle = '#a8c6e0';
+        ctx.font = '700 14px Inter, sans-serif';
+        ctx.fillText('SCORE', 160, 92);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 34px Inter, sans-serif';
+        ctx.fillText(score.toLocaleString(), 160, 128);
+
+        ctx.fillStyle = '#ffd479';
+        ctx.font = '700 16px Inter, sans-serif';
+        ctx.fillText(`BEST: ${store.bestScore.toLocaleString()}`, 160, 158);
+
+        ctx.fillStyle = '#d8eaff';
+        ctx.font = '700 17px Inter, sans-serif';
+        ctx.fillText(`LVL ${level}  •  LINES ${lines}`, 160, 194);
+        ctx.fillStyle = '#ff8fb8';
+        ctx.fillText(`SPEED: ${(SPEED_CONFIG[store.speed] || SPEED_CONFIG.slow).label.toUpperCase()}`, 160, 224);
+
+        const drawMiniPiece = (type, label, oy) => {
+          ctx.fillStyle = '#a8c6e0';
+          ctx.font = '700 13px Inter, sans-serif';
+          ctx.fillText(label, 160, oy);
+          if (!type) return;
+          const mat = SHAPES[type];
+          const b = 24;
+          const ox = 160 - (mat[0].length * b) / 2;
+          for (let r = 0; r < mat.length; r++) {
+            for (let c = 0; c < mat[r].length; c++) {
+              if (mat[r][c]) drawIceHeartCube(ctx, ox + c * b, oy + 12 + r * b, b, type, 1, false);
+            }
+          }
+        };
+        drawMiniPiece(nextType, 'NEXT PIECE', 260);
+        drawMiniPiece(holdType, 'HOLD PIECE', 362);
+
+        this.hudTex.needsUpdate = true;
+      },
+
+      pollQuestControllers(dt) {
+        if (!this.session || gameState !== 'playing') return;
+        let stickX = 0;
+        let stickDown = false;
+        let btnA = false;
+        let btnB = false;
+        let grip = false;
+
+        for (const src of this.session.inputSources) {
+          const gp = src.gamepad;
+          if (!gp) continue;
+          const axX = gp.axes[2] !== undefined ? gp.axes[2] : (gp.axes[0] || 0);
+          const axY = gp.axes[3] !== undefined ? gp.axes[3] : (gp.axes[1] || 0);
+          if (Math.abs(axX) > 0.45) stickX = axX > 0 ? 1 : -1;
+          if (axY > 0.55) stickDown = true;
+          if (gp.buttons[0] && gp.buttons[0].pressed) btnA = true; // Trigger -> Rotate
+          if (gp.buttons[4] && gp.buttons[4].pressed) btnA = true; // A/X -> Rotate
+          if (gp.buttons[5] && gp.buttons[5].pressed) btnB = true; // B/Y -> Hard Drop
+          if (gp.buttons[1] && gp.buttons[1].pressed) grip = true; // Grip -> Hold
+        }
+
+        if (stickX !== 0) {
+          this.gpState.stickTimer -= dt;
+          if (this.gpState.stickTimer <= 0) {
+            movePiece(stickX, 0, true);
+            this.gpState.stickTimer = 0.14;
+          }
+        } else {
+          this.gpState.stickTimer = 0;
+        }
+        keyHeld.down = stickDown || keyHeld.down;
+
+        if (btnA && !this.gpState.btnA) rotatePiece();
+        if (btnB && !this.gpState.btnB) hardDrop();
+        if (grip && !this.gpState.grip) holdCurrentPiece();
+        this.gpState.btnA = btnA;
+        this.gpState.btnB = btnB;
+        this.gpState.grip = grip;
+      },
+
+      syncBoard3D() {
+        const CELL = 0.095;
+        const x0 = -(COLS - 1) * CELL * 0.5;
+        const y0 =  (ROWS - 1) * CELL * 0.5;
+        let idx = 0;
+
+        const placeCube = (col, row, type) => {
+          if (idx >= this.cellPool.length) return;
+          const item = this.cellPool[idx++];
+          const style = PIECE_STYLES[type] || PIECE_STYLES.Z;
+          item.group.position.set(x0 + col * CELL, y0 - row * CELL, 0);
+          item.heartMat.color.set(style.heart);
+          item.heartMat.emissive.set(style.heartDeep || style.heart);
+          item.heartMat.emissiveIntensity = 0.32;
+          item.iceMat.color.set(style.edge || '#d8f4ff');
+          item.group.visible = true;
+        };
+
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (board[r] && board[r][c]) placeCube(c, r, board[r][c]);
+          }
+        }
+        if (current && clearingRows.length === 0) {
+          for (let r = 0; r < current.matrix.length; r++) {
+            for (let c = 0; c < current.matrix[r].length; c++) {
+              if (current.matrix[r][c] && current.y + r >= 0) {
+                placeCube(current.x + c, current.y + r, current.type);
+              }
+            }
+          }
+        }
+        for (let i = idx; i < this.cellPool.length; i++) {
+          this.cellPool[i].group.visible = false;
+        }
+
+        // Sync 3D Ghost Piece
+        let gIdx = 0;
+        if (current && store.ghostEnabled && clearingRows.length === 0) {
+          const gy = getGhostY();
+          if (gy > current.y) {
+            for (let r = 0; r < current.matrix.length; r++) {
+              for (let c = 0; c < current.matrix[r].length; c++) {
+                if (current.matrix[r][c] && gy + r >= 0 && gIdx < this.ghostPool.length) {
+                  const g = this.ghostPool[gIdx++];
+                  g.position.set(x0 + (current.x + c) * CELL, y0 - (gy + r) * CELL, 0);
+                  g.visible = true;
+                }
+              }
+            }
+          }
+        }
+        for (let i = gIdx; i < this.ghostPool.length; i++) {
+          this.ghostPool[i].visible = false;
+        }
+      },
+
+      renderFrame(timestamp) {
+        if (!this.active || !this.renderer) return;
+        if (!this.lastXrTime) this.lastXrTime = timestamp;
+        const dt = Math.min(0.05, Math.max(0.001, (timestamp - this.lastXrTime) / 1000));
+        this.lastXrTime = timestamp;
+
+        this.pollQuestControllers(dt);
+        stepGameplay(dt);
+        this.syncBoard3D();
+        this.updateHudTexture();
+
+        // Animate 3D falling snow
+        if (this.snowPoints) {
+          const pos = this.snowPoints.geometry.attributes.position.array;
+          for (let i = 1; i < pos.length; i += 3) {
+            pos[i] -= dt * 0.42;
+            if (pos[i] < 0) pos[i] = 5.0;
+          }
+          this.snowPoints.geometry.attributes.position.needsUpdate = true;
+        }
+
+        // Gentle camera orbit in desktop 3D preview mode (when not in headset)
+        if (!this.session && this.camera) {
+          this.camera.position.set(Math.sin(this.orbitYaw) * 0.65, 1.44 + this.orbitPitch * 0.6, 0.25);
+          this.camera.lookAt(0, 1.44, -2.35);
+        }
+
+        this.renderer.render(this.scene, this.camera);
+      },
+
+      async enter(mode) {
+        this.mode = mode;
+        audio.ensureContext();
+        if (store.musicEnabled) audio.startMusic();
+        audio.playClick();
+
+        if (typeof THREE === 'undefined') {
+          startNewGame();
+          return;
+        }
+
+        this.initThree();
+        this.active = true;
+        this.lastXrTime = 0;
+
+        // Start a fresh Love Tetris game if not already playing
+        if (gameState !== 'playing') {
+          startNewGame();
+        }
+
+        const xrStage = el('xrStage');
+        xrStage.classList.add('active');
+        xrStage.classList.toggle('ar-preview', mode === 'ar');
+        el('xrSpeedBtn').textContent = `Speed: ${(SPEED_CONFIG[store.speed] || SPEED_CONFIG.slow).label}`;
+        el('xrPauseBtn').textContent = '⏸ Pause';
+
+        // Configure VR starry sky vs AR transparent passthrough
+        if (mode === 'ar') {
+          this.renderer.setClearColor(0x000000, 0);
+          if (this.starField) this.starField.visible = false;
+        } else {
+          this.renderer.setClearColor(0x090d22, 1);
+          if (this.starField) this.starField.visible = true;
+        }
+
+        // Attempt native WebXR session (Meta Quest 3 / WebXR headsets)
+        const sessionType = mode === 'ar' ? 'immersive-ar' : 'immersive-vr';
+        let startedNativeXR = false;
+        if (navigator.xr && typeof navigator.xr.isSessionSupported === 'function') {
+          try {
+            const supported = await navigator.xr.isSessionSupported(sessionType);
+            if (supported) {
+              const session = await navigator.xr.requestSession(sessionType, {
+                optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking']
+              });
+              this.session = session;
+              session.addEventListener('end', () => {
+                this.session = null;
+                this.exit();
+              });
+              await this.renderer.xr.setSession(session);
+              startedNativeXR = true;
+            }
+          } catch (err) {
+            // Gracefully fall back to interactive 3D VR/AR Preview mode
+          }
+        }
+
+        if (startedNativeXR) {
+          el('xrModeBadge').textContent = mode === 'ar' ? '✨ Live WebXR AR' : '🥽 Live WebXR VR';
+        } else {
+          el('xrModeBadge').textContent = mode === 'ar'
+            ? '✨ 3D AR Preview (Open on Quest 3 for passthrough)'
+            : '🥽 3D VR Preview (Open on Quest 3 for headset)';
+        }
+
+        this.renderer.setAnimationLoop((t) => this.renderFrame(t));
+      },
+
+      exit() {
+        this.active = false;
+        if (this.session) {
+          const s = this.session;
+          this.session = null;
+          s.end().catch(() => {});
+        }
+        if (this.renderer) {
+          this.renderer.setAnimationLoop(null);
+        }
+        el('xrStage').classList.remove('active', 'ar-preview');
+        resizeBoardCanvas();
+        renderPreviews();
+      }
+    };
+
+    el('startVrBtn').addEventListener('click', () => xrEngine.enter('vr'));
+    el('startArBtn').addEventListener('click', () => xrEngine.enter('ar'));
+    el('xrExitBtn').addEventListener('click', () => {
+      audio.playClick();
+      xrEngine.exit();
+    });
+    el('xrPauseBtn').addEventListener('click', () => {
+      togglePause();
+      el('xrPauseBtn').textContent = gameState === 'paused' ? '▶ Resume' : '⏸ Pause';
+    });
+    el('xrSpeedBtn').addEventListener('click', () => {
+      const order = ['slow', 'medium', 'fast'];
+      const next = order[(order.indexOf(store.speed) + 1) % order.length];
+      setSpeed(next);
+      el('xrSpeedBtn').textContent = `Speed: ${(SPEED_CONFIG[store.speed] || SPEED_CONFIG.slow).label}`;
+    });
+
+    /* ============================================================
+       12. MAIN 60 FPS ANIMATION LOOP & INIT
+       ============================================================ */
+    /* ============================================================
+       12. AI AUTO-PLAY ENGINE
+       ============================================================ */
+    let aiEnabled = false;
+    let aiPlan = null;
+    let aiStepTimer = 0;
+
+    function syncAiUI() {
+      const desk = el('aiToggleBtn');
+      const mob = el('mAiBtn');
+      const xr = el('xrAiBtn');
+      if (desk) {
+        desk.textContent = aiEnabled ? '🤖 AI Playing (Stop)' : '🤖 AI Play';
+        desk.classList.toggle('ai-active', aiEnabled);
+      }
+      if (mob) {
+        mob.textContent = aiEnabled ? '🤖 ON' : '🤖';
+        mob.classList.toggle('ai-active', aiEnabled);
+      }
+      if (xr) {
+        xr.textContent = aiEnabled ? '🤖 AI ON' : '🤖 AI Play';
+        xr.classList.toggle('ai-active', aiEnabled);
+      }
+    }
+
+    function setAiEnabled(enabled, announce = true) {
+      aiEnabled = !!enabled;
+      aiPlan = null;
+      aiStepTimer = 0;
+      syncAiUI();
+      if (announce && gameState === 'playing') {
+        showRomanticBanner(aiEnabled ? 'AI Playing with Love 🤖❤️' : 'Your Turn to Play ❤️');
+      }
+    }
+
+    function findBestAiPlacementFor(pieceType) {
+      const maxRot = pieceType === 'O' ? 1 : (pieceType === 'I' || pieceType === 'S' || pieceType === 'Z' ? 2 : 4);
+      let mat = cloneMatrix(SHAPES[pieceType]);
+      let best = null;
+
+      for (let rot = 0; rot < maxRot; rot++) {
+        if (rot > 0) mat = rotateMatrixCW(mat);
+        const mLen = mat.length;
+
+        for (let px = -2; px < COLS + 1; px++) {
+          let py = pieceType === 'I' ? -1 : 0;
+          if (collides(mat, px, py)) continue;
+          while (!collides(mat, px, py + 1)) py++;
+
+          const sim = board.map(row => row.slice());
+          let touches = 0;
+          let outOfTop = false;
+          for (let r = 0; r < mLen; r++) {
+            for (let c = 0; c < mLen; c++) {
+              if (!mat[r][c]) continue;
+              const ny = py + r;
+              const nx = px + c;
+              if (ny < 0) { outOfTop = true; break; }
+              sim[ny][nx] = pieceType;
+              if (ny === ROWS - 1 || board[ny + 1][nx]) touches += 2;
+              if (nx === 0 || board[ny][nx - 1]) touches += 1.5;
+              if (nx === COLS - 1 || board[ny][nx + 1]) touches += 1.5;
+            }
+            if (outOfTop) break;
+          }
+          if (outOfTop) continue;
+
+          let cleared = 0;
+          for (let r = ROWS - 1; r >= 0; r--) {
+            if (sim[r].every(cell => cell !== null)) {
+              sim.splice(r, 1);
+              sim.unshift(new Array(COLS).fill(null));
+              cleared++;
+              r++;
+            }
+          }
+
+          const m = evaluateBoardMetrics(sim);
+          const scoreVal =
+            cleared * 175 +
+            touches * 3.2 -
+            m.holes * 45 -
+            m.bumpiness * 4.8 -
+            m.aggHeight * 1.5;
+
+          if (!best || scoreVal > best.score) {
+            best = { rot, x: px, score: scoreVal };
+          }
+        }
+      }
+      return best;
+    }
+
+    function stepAI(dt) {
+      if (!aiEnabled || !current || clearingRows.length > 0) return;
+
+      const stepInterval = store.speed === 'fast' ? 0.045 : (store.speed === 'medium' ? 0.075 : 0.11);
+      aiStepTimer += dt;
+      if (aiStepTimer < stepInterval) return;
+      aiStepTimer = 0;
+
+      if (!aiPlan) {
+        const curBest = findBestAiPlacementFor(current.type);
+        // Check if holding for holdType/nextType yields a clearly better gap fit
+        if (canHold) {
+          const altType = holdType || nextType;
+          if (altType && altType !== current.type) {
+            const altBest = findBestAiPlacementFor(altType);
+            if (altBest && (!curBest || altBest.score > curBest.score + 24)) {
+              holdCurrentPiece();
+              return;
+            }
+          }
+        }
+        aiPlan = curBest
+          ? { targetRot: curBest.rot, targetX: curBest.x, stuckSteps: 0 }
+          : { targetRot: 0, targetX: current.x, stuckSteps: 0 };
+      }
+
+      const curRot = current.rotIndex || 0;
+      const maxRot = current.type === 'O' ? 1 : (current.type === 'I' || current.type === 'S' || current.type === 'Z' ? 2 : 4);
+      const wantRot = aiPlan.targetRot % maxRot;
+
+      if ((curRot % maxRot) !== wantRot) {
+        const prevRot = curRot;
+        rotatePiece();
+        if ((current.rotIndex || 0) === prevRot) {
+          aiPlan.stuckSteps++;
+          if (aiPlan.stuckSteps > 3) hardDrop();
+        }
+        return;
+      }
+
+      if (current.x < aiPlan.targetX) {
+        if (!movePiece(1, 0, true)) {
+          aiPlan.stuckSteps++;
+          if (aiPlan.stuckSteps > 2) hardDrop();
+        }
+        return;
+      }
+      if (current.x > aiPlan.targetX) {
+        if (!movePiece(-1, 0, true)) {
+          aiPlan.stuckSteps++;
+          if (aiPlan.stuckSteps > 2) hardDrop();
+        }
+        return;
+      }
+
+      // Aligned perfectly over target gap -> crisp drop!
+      hardDrop();
+      aiPlan = null;
+    }
+
+    el('aiToggleBtn').addEventListener('click', () => {
+      audio.ensureContext();
+      audio.playClick();
+      if (gameState !== 'playing') {
+        setAiEnabled(true, false);
+        startNewGame();
+        showRomanticBanner('AI Playing with Love 🤖❤️');
+      } else {
+        setAiEnabled(!aiEnabled, true);
+      }
+    });
+
+    el('mAiBtn').addEventListener('click', () => {
+      audio.ensureContext();
+      audio.playClick();
+      if (gameState !== 'playing') {
+        setAiEnabled(true, false);
+        startNewGame();
+        showRomanticBanner('AI Playing with Love 🤖❤️');
+      } else {
+        setAiEnabled(!aiEnabled, true);
+      }
+    });
+
+    el('xrAiBtn').addEventListener('click', () => {
+      audio.ensureContext();
+      audio.playClick();
+      setAiEnabled(!aiEnabled, true);
+    });
+
+    el('homeAiPlayBtn').addEventListener('click', () => {
+      setAiEnabled(true, false);
+      startNewGame();
+      showRomanticBanner('AI Playing with Love 🤖❤️');
+    });
+
+    let lastFrameTime = 0;
+    let rafId = null;
+
+    function stepGameplay(dt) {
+      if (gameState !== 'playing') return;
+      if (aiEnabled) stepAI(dt);
+      if (clearingRows.length > 0) {
+        clearAnimTimer -= dt;
+        if (clearAnimTimer <= 0) {
+          finalizeLineClear();
+        }
+      } else if (current) {
+        // Smooth DAS/ARR horizontal repeat
+        if (activeHoriz !== 0) {
+          dasTimer += dt;
+          if (dasTimer >= 0.16) {
+            arrTimer += dt;
+            if (arrTimer >= 0.05) {
+              arrTimer = 0;
+              movePiece(activeHoriz, 0, true);
+            }
+          }
+        }
+
+        // Gravity drop
+        const intervalSec = (keyHeld.down ? Math.min(60, getDropIntervalMs() * 0.14) : getDropIntervalMs()) / 1000;
+        dropTimer += dt;
+        if (dropTimer >= intervalSec) {
+          dropTimer = 0;
+          if (!movePiece(0, 1, keyHeld.down)) {
+            // On floor: count lock delay
+          } else {
+            lockTimer = 0;
+          }
+        }
+
+        // Forgiving lock delay when resting on surface
+        if (collides(current.matrix, current.x, current.y + 1)) {
+          lockTimer += dt;
+          if (lockTimer >= 0.48) {
+            audio.playDrop();
+            lockCurrentPiece();
+          }
+        } else {
+          lockTimer = 0;
+        }
+      }
+    }
+
+    function mainLoop(timestamp) {
+      if (!lastFrameTime) lastFrameTime = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastFrameTime) / 1000);
+      lastFrameTime = timestamp;
+
+      if (!xrEngine.active) {
+        drawBackground(timestamp / 1000, dt);
+        stepGameplay(dt);
+        drawBoard(dt);
+      }
+      rafId = requestAnimationFrame(mainLoop);
+    }
+
+    function initApp() {
+      board = createEmptyBoard();
+      initBackground();
+      resizeBoardCanvas();
+      syncSpeedUI();
+      syncAudioUI();
+      updateScoreHUD();
+      renderAchievements();
+      renderPreviews();
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(mainLoop);
+    }
+
+    window.addEventListener('resize', () => {
+      initBackground();
+      resizeBoardCanvas();
+      renderPreviews();
+      if (xrEngine.renderer && xrEngine.camera && !xrEngine.session) {
+        xrEngine.camera.aspect = window.innerWidth / window.innerHeight;
+        xrEngine.camera.updateProjectionMatrix();
+        xrEngine.renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+    });
+
+    window.addEventListener('load', initApp);
+  })();
+  </script>
+</body>
+</html>
